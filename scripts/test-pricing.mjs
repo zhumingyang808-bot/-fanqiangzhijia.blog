@@ -22,10 +22,9 @@ assert.equal(PLANS.some((p) => p.name.includes('月狸') || p.priceYuan === 15 &
 // 验证第十二章基线数据
 const xiaoli = PLANS.find((p) => p.id === 'kuaili-xiaoli');
 assert.ok(xiaoli);
-assert.equal(xiaoli.priceYuan, 22);
+assert.equal(xiaoli.priceYuan, 17.6);
 assert.equal(xiaoli.quotaGb, 150);
-assert.equal(calcUnitCostPerGb(xiaoli.priceYuan, xiaoli.quotaGb).value.toFixed(3), '0.147');
-assert.equal(calcUnitCostPerGb(17.6, 150).value.toFixed(3), '0.117');
+assert.equal(calcUnitCostPerGb(xiaoli.priceYuan, xiaoli.quotaGb).value.toFixed(3), '0.117');
 
 const senli = PLANS.find((p) => p.id === 'kuaili-senli');
 assert.ok(senli);

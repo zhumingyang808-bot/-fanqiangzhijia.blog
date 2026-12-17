@@ -47,7 +47,7 @@ export const BRANDS: Brand[] = [
     deviceLimit: '不限制同时在线设备数量',
     couponCode: 'kl888',
     couponDesc: '符合活动条件的套餐可享 8 折优惠',
-    entryMonthlyPrice: 22,
+    entryMonthlyPrice: 17.6,
     entryMonthlyQuotaGb: 150,
     entryAnnualPrice: 120,
     entryAnnualMonthlyQuotaGb: 66,
@@ -56,7 +56,7 @@ export const BRANDS: Brand[] = [
     highlights: [
       '月付、年付、一次性永久流量及美国静态家宽全覆盖',
       '全节点 1 倍倍率，不限设备同时在线',
-      '小狸基础版 22 元/月 150GB，使用 kl888 折后参考 17.60 元/月',
+      '小狸基础版 17.6 元/月 150GB（原价 22 元/月，使用 kl888 8 折）',
       '森狸年付 120 元/年，每 30 天刷新 66GB',
     ],
     limitations: [
