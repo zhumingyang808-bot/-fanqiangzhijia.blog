@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
-    "build": "astro build && node scripts/run-pagefind.mjs dist",
+    "build": "astro build && node scripts/run-pagefind.mjs",
     "build:prod": "node scripts/build-prod.mjs",
     "audit": "node scripts/audit-site.mjs",
     "audit:content": "node scripts/audit-content.mjs",

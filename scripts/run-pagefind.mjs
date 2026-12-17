@@ -2,7 +2,7 @@ import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const targetDir = process.argv[2] || 'dist';
+const targetDir = process.argv[2] || (process.env.PUBLIC_INDEXABLE === 'true' ? 'dist-prod' : 'dist');
 const absTarget = path.resolve(process.cwd(), targetDir);
 
 if (!fs.existsSync(absTarget)) {
