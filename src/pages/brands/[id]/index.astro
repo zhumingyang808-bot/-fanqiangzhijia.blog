@@ -40,7 +40,7 @@ const brandPlans = PLANS.filter((p) => p.brandId === brand.id);
       </div>
 
       <div class="bh-actions">
-        <a href={brand.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer" class="btn btn-sunset">前往品牌官网</a>
+        <a href={brand.affiliateUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-sunset">前往品牌官网</a>
         {brand.reviewSlug && <a href={`/articles/${brand.reviewSlug}/`} class="btn btn-primary">阅读深度评测</a>}
         <button type="button" class="btn btn-outline" data-fav-id={brand.id}>收藏品牌</button>
         <button type="button" class="btn btn-outline" data-compare-id={brand.id}>加入比较</button>
