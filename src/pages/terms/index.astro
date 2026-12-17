@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+---
+
+<BaseLayout title="使用条款｜翻墙之家" description="使用翻墙之家网站信息、计算工具及外部链接时的条款说明。">
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '使用条款', url: '/terms/' }]} />
+    <article class="article-prose">
+      <h1>使用条款</h1>
+      <p>本站发布的教程、价格汇总与计算工具仅供技术学习与信息参考。任何第三方服务的购买、续费、退款及售后均由对应服务商独立承担，请在下单前仔细阅读其官方服务条款。</p>
+    </article>
+  </div>
+</BaseLayout>
+<style>.page-wrap{padding-block:28px 56px}</style>

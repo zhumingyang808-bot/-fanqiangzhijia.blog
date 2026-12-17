@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import ArticleListSection from '../../components/articles/ArticleListSection.astro';
+
+const list = (await getCollection('articles')).filter((a) => a.data.group === 'A');
+---
+
+<BaseLayout title="核心选购支柱指南（6篇万字指南）｜翻墙之家" description="覆盖 2026–2027 机场推荐、翻墙软件选择、排行榜阅读方法、稳定性判断、高性价比研究与新手订阅全流程。">
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '核心指南', url: '/guides/' }]} />
+    <header class="page-head">
+      <h1>六大核心选购支柱指南</h1>
+      <p class="page-lead">从选购逻辑、软件平台到成本核算，系统建立完整判断框架。</p>
+    </header>
+    <ArticleListSection articles={list} />
+  </div>
+</BaseLayout>
+<style>.page-wrap{padding-block:28px 56px}.page-head{margin-bottom:24px}</style>

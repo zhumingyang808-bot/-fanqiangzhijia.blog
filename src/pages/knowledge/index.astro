@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import ArticleListSection from '../../components/articles/ArticleListSection.astro';
+
+const list = (await getCollection('articles')).filter((a) => a.data.group === 'F');
+---
+
+<BaseLayout title="网络技术百科｜IEPL、IPLC、BGP与IP基础｜翻墙之家" description="深入浅出讲解 IEPL 与 IPLC 专线、BGP 中转、延迟丢包抖动、流量倍率、DNS 与住宅 IP 等核心网络技术。">
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '网络百科', url: '/knowledge/' }]} />
+    <header class="page-head">
+      <h1>网络技术百科</h1>
+      <p class="page-lead">配合 <a href="/dictionary/">24 个网络词典词条</a> 一起阅读，理清传输线路、协议与计费规则底层逻辑。</p>
+    </header>
+    <ArticleListSection articles={list} />
+  </div>
+</BaseLayout>
+<style>.page-wrap{padding-block:28px 56px}.page-head{margin-bottom:24px}</style>

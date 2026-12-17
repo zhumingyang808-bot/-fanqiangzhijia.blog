@@ -1,0 +1,202 @@
+---
+import { BRANDS } from '../../data/brands';
+import { calcUnitCostPerGb } from '../../lib/pricing';
+
+const top6 = BRANDS.slice(0, 6);
+---
+
+<section id="sec-ranking" class="bp-section container" aria-labelledby="heading-top6">
+  <div class="section-head">
+    <div>
+      <span class="section-eyebrow">云端航线 · 编辑推荐前六</span>
+      <h2 id="heading-top6" class="section-title">航空登机牌风格机场排行榜</h2>
+      <p class="section-subtitle">
+        按编辑推荐顺序固定展示前六家代表品牌，单价按各品牌公开入门周期与流量核算；未知流量标注长横线且不参与单价排序。
+      </p>
+    </div>
+    <a href="/ranking/" class="btn btn-outline">查看完整 30 家排行</a>
+  </div>
+
+  <div class="bp-list">
+    {top6.map((b) => {
+      const unit = calcUnitCostPerGb(b.entryMonthlyPrice, b.entryMonthlyQuotaGb);
+      const flightNo = `FQ-0${b.rank}`;
+      return (
+        <article class:list={['bp-card', `bp-tier-${b.badgeType}`]}>
+          <div class="bp-left-stub">
+            <span class="bp-flight-no tabular-nums">{flightNo}</span>
+            <img src={`/icons/brands/${b.id}.svg`} alt={`${b.name}识别图标`} width="46" height="46" class="bp-brand-icon" />
+            <span class="bp-rank-tag">
+              {b.rank === 1 ? '首推航线' : b.rank === 2 ? '第二站' : b.rank === 3 ? '第三站' : `第 ${b.rank} 站`}
+            </span>
+          </div>
+
+          <div class="bp-main">
+            <div class="bp-title-row">
+              <h3><a href={`/brands/${b.id}/`}>{b.name}</a></h3>
+              <span class="bp-positioning">{b.positioning}</span>
+              {b.rank === 1 && <span class="bp-gold-tag">kl888 折后参考 ¥17.60/月</span>}
+            </div>
+            <p class="bp-tagline">{b.tagline}</p>
+
+            <div class="bp-metrics">
+              <div class="bp-metric">
+                <span class="bp-metric-label">月付入门</span>
+                <strong class="bp-price-val tabular-nums">
+                  {b.entryMonthlyPrice !== null ? `¥${b.entryMonthlyPrice}` : '暂未公布'}
+                  {b.entryMonthlyPrice !== null && <small>/月</small>}
+                </strong>
+              </div>
+              <div class="bp-metric">
+                <span class="bp-metric-label">流量额度</span>
+                <strong class="tabular-nums">
+                  {b.entryMonthlyQuotaGb !== null ? `${b.entryMonthlyQuotaGb} GB` : '暂未公布'}
+                </strong>
+              </div>
+              <div class="bp-metric">
+                <span class="bp-metric-label">单 GB 成本</span>
+                <strong class="tabular-nums">{unit.formatted}</strong>
+              </div>
+              <div class="bp-metric">
+                <span class="bp-metric-label">线路类型</span>
+                <strong>{b.lineType}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="bp-right-gate">
+            <div class="bp-coupon-box">
+              {b.couponCode ? (
+                <button type="button" class="bp-copy-btn" data-copy-code={b.couponCode} title="点击复制优惠码">
+                  优惠码：<code>{b.couponCode}</code>
+                </button>
+              ) : (
+                <span class="bp-no-coupon">暂无优惠码</span>
+              )}
+            </div>
+            <div class="bp-actions">
+              {b.reviewSlug && <a href={`/articles/${b.reviewSlug}/`} class="btn btn-outline bp-btn-sm">评测</a>}
+              <a href={b.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer" class="btn btn-primary bp-btn-sm">官网</a>
+            </div>
+            <button type="button" class="bp-compare-btn" data-compare-id={b.id}>+ 加入比较</button>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+
+      const copyBtn = target.closest('[data-copy-code]');
+      if (copyBtn) {
+        const code = copyBtn.getAttribute('data-copy-code');
+        if (code && navigator.clipboard) {
+          navigator.clipboard.writeText(code).then(() => {
+            const old = copyBtn.innerHTML;
+            copyBtn.textContent = `已复制 ${code}`;
+            setTimeout(() => { copyBtn.innerHTML = old; }, 1600);
+          });
+        }
+      }
+
+      const cmpBtn = target.closest('[data-compare-id]');
+      if (cmpBtn) {
+        const id = cmpBtn.getAttribute('data-compare-id');
+        if (!id) return;
+        try {
+          const list = JSON.parse(localStorage.getItem('fqzj_compare') || '[]');
+          const idx = list.indexOf(id);
+          if (idx >= 0) {
+            list.splice(idx, 1);
+            cmpBtn.textContent = '+ 加入比较';
+          } else {
+            if (list.length >= 4) list.shift();
+            list.push(id);
+            cmpBtn.textContent = '已加入比较';
+          }
+          localStorage.setItem('fqzj_compare', JSON.stringify(list));
+          window.dispatchEvent(new Event('fqzj-storage-updated'));
+        } catch {}
+      }
+    });
+  })();
+</script>
+
+<style>
+  .bp-section { padding-block: 48px 24px; }
+  .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  .section-eyebrow { display: inline-block; font-size: 0.84rem; font-weight: 700; color: var(--color-primary-text); letter-spacing: 0.04em; margin-bottom: 4px; }
+  .section-title { margin: 0 0 6px; font-size: clamp(1.4rem, 2.2vw, 1.85rem); color: var(--color-ink); }
+  .section-subtitle { margin: 0; color: var(--color-ink-muted); max-width: 66ch; font-size: 0.94rem; }
+  .bp-list { display: grid; gap: 12px; }
+  .bp-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 112px 1fr 228px;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  .bp-tier-top1 {
+    background: linear-gradient(135deg, #E8F4FF 0%, #FFFFFF 55%, #FFF7EB 100%);
+    border-color: #7BB9EE;
+  }
+  .bp-tier-top2 { border-color: #8FDAD3; }
+  .bp-tier-top3 { border-color: #F5BC8C; }
+  .bp-left-stub {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    padding: 14px 10px; border-right: 1.5px dashed var(--color-border-strong); background: rgba(220, 243, 255, 0.3);
+  }
+  .bp-left-stub::before, .bp-left-stub::after {
+    content: ''; position: absolute; right: -7px; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--color-cloud-white); border: 1px solid var(--color-border);
+  }
+  .bp-left-stub::before { top: -6px; }
+  .bp-left-stub::after { bottom: -6px; }
+  .bp-flight-no { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--color-ink-muted); }
+  .bp-brand-icon { border-radius: 12px; }
+  .bp-rank-tag { font-size: 0.74rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--color-sky-light); color: var(--color-primary-text); }
+  .bp-tier-top1 .bp-rank-tag { background: #B84D0C; color: #FFFFFF; }
+  .bp-tier-top2 .bp-rank-tag { background: var(--color-teal-dark); color: #FFFFFF; }
+  .bp-tier-top3 .bp-rank-tag { background: #D9822B; color: #FFFFFF; }
+  .bp-main { padding: 14px 18px; display: flex; flex-direction: column; justify-content: center; }
+  .bp-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .bp-title-row h3 { margin: 0; font-size: 1.25rem; }
+  .bp-title-row h3 a { color: var(--color-ink); }
+  .bp-title-row h3 a:hover { color: var(--color-primary-text); }
+  .bp-positioning { font-size: 0.8rem; padding: 2px 9px; border-radius: 999px; background: var(--color-cream); border: 1px solid #F0DDC5; color: var(--color-ink-muted); }
+  .bp-gold-tag { font-size: 0.78rem; padding: 2px 9px; border-radius: 999px; background: #FFF2DC; border: 1px solid #E5B96B; color: #7C4D00; font-weight: 700; }
+  .bp-tagline { margin: 0 0 10px; font-size: 0.9rem; color: var(--color-ink-muted); }
+  .bp-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; }
+  .bp-metric { display: flex; flex-direction: column; gap: 2px; }
+  .bp-metric-label { font-size: 0.76rem; color: var(--color-ink-muted); }
+  .bp-metric strong { font-size: 0.96rem; color: var(--color-ink); }
+  .bp-price-val { font-size: 1.35rem !important; font-weight: 800; color: #B84D0C !important; line-height: 1.1; }
+  .bp-price-val small { font-size: 0.78rem; font-weight: 600; color: var(--color-ink-muted); }
+  .bp-right-gate {
+    padding: 14px 16px; border-left: 1.5px dashed var(--color-border-strong);
+    display: flex; flex-direction: column; justify-content: center; gap: 8px; background: rgba(248, 252, 255, 0.75);
+  }
+  .bp-copy-btn { width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px dashed var(--color-primary-text); background: var(--color-primary-soft); color: var(--color-primary-text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .bp-no-coupon { display: block; text-align: center; font-size: 0.82rem; color: var(--color-ink-muted); }
+  .bp-actions { display: flex; gap: 6px; }
+  .bp-btn-sm { min-height: 36px; padding: 6px 10px; font-size: 0.85rem; flex: 1; }
+  .bp-compare-btn { min-height: 34px; width: 100%; border-radius: 8px; border: 1px solid var(--color-border-strong); background: #FFFFFF; color: var(--color-ink-muted); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+  .bp-compare-btn:hover { border-color: var(--color-primary-text); color: var(--color-primary-text); }
+
+  @media (max-width: 960px) {
+    .bp-card { grid-template-columns: 1fr; }
+    .bp-left-stub { flex-direction: row; justify-content: flex-start; border-right: none; border-bottom: 1.5px dashed var(--color-border-strong); padding: 10px 16px; }
+    .bp-left-stub::before, .bp-left-stub::after { display: none; }
+    .bp-metrics { grid-template-columns: repeat(2, 1fr); }
+    .bp-right-gate { border-left: none; border-top: 1.5px dashed var(--color-border-strong); }
+  }
+</style>

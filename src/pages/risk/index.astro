@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import ArticleListSection from '../../components/articles/ArticleListSection.astro';
+
+const list = (await getCollection('articles')).filter((a) => a.data.group === 'I');
+---
+
+<BaseLayout title="隐私安全与长期使用风险提示｜翻墙之家" description="识别夸大宣传与虚假测速、评估长期预付风险、保护订阅链接隐私及下单前必查条款。">
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '安全与风险', url: '/risk/' }]} />
+    <header class="page-head">
+      <h1>隐私与长期使用建议</h1>
+      <p class="page-lead">在购买与日常使用中控制预付风险、保护订阅链接并核实关键服务限制。</p>
+    </header>
+    <ArticleListSection articles={list} />
+  </div>
+</BaseLayout>
+<style>.page-wrap{padding-block:28px 56px}.page-head{margin-bottom:24px}</style>

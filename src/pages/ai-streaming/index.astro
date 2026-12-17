@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import ArticleListSection from '../../components/articles/ArticleListSection.astro';
+
+const list = (await getCollection('articles')).filter((a) => a.data.group === 'H');
+---
+
+<BaseLayout title="AI与影音场景网络需求指南｜翻墙之家" description="分析 ChatGPT 等 AI 工具、AI 辅助编程长会话、4K 高清影音流量估算与远程视频会议网络质量需求。">
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: 'AI与影音场景', url: '/ai-streaming/' }]} />
+    <header class="page-head">
+      <h1>AI 与影音场景网络指南</h1>
+      <p class="page-lead">从并发会话稳定性、IP 出口属性与流量消耗规律出发，合理匹配套餐与客户端策略。</p>
+    </header>
+    <ArticleListSection articles={list} />
+  </div>
+</BaseLayout>
+<style>.page-wrap{padding-block:28px 56px}.page-head{margin-bottom:24px}</style>

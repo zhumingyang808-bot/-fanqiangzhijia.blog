@@ -1,0 +1,64 @@
+:root {
+  /* 品牌主色与天空色系 */
+  --color-primary: #1678D2;
+  --color-primary-text: #0E5AA6;
+  --color-primary-hover: #0E5294;
+  --color-primary-soft: #EBF6FF;
+  --color-sky: #73C5F5;
+  --color-sky-light: #DCF3FF;
+  --color-cloud-white: #F8FCFF;
+  --color-cream: #FFFAF1;
+
+  /* 阳光与自然强调色 */
+  --color-sun: #FF9845;
+  --color-sunset: #D96318;
+  --color-sunset-soft: #FFF1E5;
+  --color-teal: #20B8AB;
+  --color-teal-dark: #147E75;
+  --color-forest: #4A9B77;
+  --color-forest-dark: #2F6E51;
+
+  /* 文字与边框（高对比度） */
+  --color-ink: #18364C;
+  --color-ink-muted: #425E73;
+  --color-ink-secondary: #577187;
+  --color-border: #DCEAF2;
+  --color-border-strong: #C2D9E7;
+  --color-surface: #FFFFFF;
+
+  /* 排版系统 */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --text-base: 17px;
+  --text-article: 18px;
+  --leading-article: 1.82;
+  --article-max-width: 780px;
+  --container-max-width: 1240px;
+
+  /* 圆角与阴影 */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-sky: 0 10px 30px -10px rgba(22, 120, 210, 0.14);
+  --shadow-card: 0 4px 16px rgba(24, 54, 76, 0.06);
+  --shadow-float: 0 16px 40px -12px rgba(24, 54, 76, 0.16);
+
+  /* 层级与偏移 */
+  --nav-height: 68px;
+  --scroll-offset: 84px;
+  --z-nav: 100;
+  --z-drawer: 200;
+  --z-modal: 300;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --text-base: 16px;
+    --text-article: 16.5px;
+    --nav-height: 60px;
+    --scroll-offset: 74px;
+  }
+}

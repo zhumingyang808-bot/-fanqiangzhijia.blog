@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BRANDS } from '../data/brands';
+import { PLANS } from '../data/plans';
+import { TOOLS } from '../data/tools';
+import { SITE } from '../data/site';
+
+import SkyHero4D from '../components/sky/SkyHero4D.astro';
+import ChapterFlightNav from '../components/navigation/ChapterFlightNav.astro';
+import BoardingPassTop6 from '../components/home/BoardingPassTop6.astro';
+import KuailiSpotlight from '../components/home/KuailiSpotlight.astro';
+import CycleComparisonMatrix from '../components/home/CycleComparisonMatrix.astro';
+import BudgetRouteSelector from '../components/home/BudgetRouteSelector.astro';
+import BrandDirectoryPreview from '../components/home/BrandDirectoryPreview.astro';
+import ComparisonsAndReviews from '../components/home/ComparisonsAndReviews.astro';
+import PillarGuidesSection from '../components/home/PillarGuidesSection.astro';
+import ClientsSection from '../components/home/ClientsSection.astro';
+import SkyLibrarySection from '../components/home/SkyLibrarySection.astro';
+import ToolsAndFaqSection from '../components/home/ToolsAndFaqSection.astro';
+import UpdatesStrip from '../components/home/UpdatesStrip.astro';
+
+const articles = await getCollection('articles');
+
+const title = '翻墙之家｜2026–2027机场推荐、梯子评测与翻墙软件指南';
+const description = SITE.description;
+---
+
+<BaseLayout title={title} description={description} ogImage={SITE.ogHome} preloadHero={true}>
+  <ChapterFlightNav />
+  <SkyHero4D
+    brandCount={BRANDS.length}
+    planCount={PLANS.length}
+    articleCount={articles.length}
+    toolCount={TOOLS.length}
+  />
+  <BoardingPassTop6 />
+  <KuailiSpotlight />
+  <CycleComparisonMatrix />
+  <BudgetRouteSelector />
+  <BrandDirectoryPreview />
+  <ComparisonsAndReviews />
+  <PillarGuidesSection />
+  <ClientsSection />
+  <SkyLibrarySection />
+  <ToolsAndFaqSection />
+  <UpdatesStrip />
+</BaseLayout>

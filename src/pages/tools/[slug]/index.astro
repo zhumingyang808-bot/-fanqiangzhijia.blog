@@ -1,0 +1,322 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/seo/Breadcrumb.astro';
+import { TOOLS } from '../../../data/tools';
+import { BRANDS } from '../../../data/brands';
+
+export function getStaticPaths() {
+  return TOOLS.map((tool) => ({
+    params: { slug: tool.slug },
+    props: { tool },
+  }));
+}
+
+const { tool } = Astro.props;
+const brandData = BRANDS.map((b) => ({
+  id: b.id,
+  name: b.name,
+  monthlyPrice: b.entryMonthlyPrice,
+  monthlyQuota: b.entryMonthlyQuotaGb,
+  annualPrice: b.entryAnnualPrice,
+  annualMonthlyQuota: b.entryAnnualMonthlyQuotaGb,
+  onetimePrice: b.entryOnetimePrice,
+  onetimeQuota: b.entryOnetimeQuotaGb,
+  coupon: b.couponCode || '暂无',
+}));
+---
+
+<BaseLayout
+  title={`${tool.title}｜云端工具箱｜翻墙之家`}
+  description={tool.description}
+>
+  <div class="container tool-wrap">
+    <Breadcrumb
+      items={[
+        { name: '首页', url: '/' },
+        { name: '实用工具箱', url: '/tools/' },
+        { name: tool.title, url: `/tools/${tool.slug}/` },
+      ]}
+    />
+
+    <header class="tool-head">
+      <span class="tool-badge">{tool.badge} · 单位：{tool.unitHint}</span>
+      <h1>{tool.title}</h1>
+      <p>{tool.description}</p>
+    </header>
+
+    <section class="tool-panel" data-tool-slug={tool.slug}>
+      {tool.slug === 'per-gb-cost' && (
+        <div class="tp-form-grid">
+          <label>计费周期
+            <select id="t1-cycle">
+              <option value="monthly">月付（按当期流量计算）</option>
+              <option value="annual">年付（按全年 12 个周期总流量计算）</option>
+              <option value="onetime">一次性（按总流量计算）</option>
+            </select>
+          </label>
+          <label>应付金额（元）<input id="t1-price" type="number" step="0.01" value="22" min="0.01" /></label>
+          <label id="t1-quota-label">当期或总流量（GB）<input id="t1-quota" type="number" step="0.1" value="150" min="0.01" /></label>
+          <div class="tp-result" id="t1-out" aria-live="polite"></div>
+          <div class="tp-example">
+            <strong>核算基准示例：</strong>小狸 22 元 / 150 GB ≈ 0.147 元/GB；使用 kl888 8折后 17.6 元 / 150 GB ≈ 0.117 元/GB；森狸 120 元 / (66×12=792 GB) ≈ 0.152 元/GB；狸王 99 元 / 100 GB = 0.990 元/GB。
+          </div>
+        </div>
+      )}
+
+      {tool.slug === 'actual-usage-cost' && (
+        <div class="tp-form-grid">
+          <label>实际支付金额（元）<input id="t2-paid" type="number" step="0.01" value="22" min="0.01" /></label>
+          <label>实际消耗流量（GB）<input id="t2-used" type="number" step="0.1" value="50" min="0.01" /></label>
+          <div class="tp-result" id="t2-out" aria-live="polite"></div>
+          <div class="tp-example">
+            <strong>公式：</strong>实际使用成本 = 实际支付金额 ÷ 实际使用流量。例如购买 22 元月付套餐但当月仅用 50 GB，实际成本为 0.440 元/GB。
+          </div>
+        </div>
+      )}
+
+      {tool.slug === 'monthly-vs-annual' && (
+        <div class="tp-form-grid">
+          <label>月付价格（元/月）<input id="t3-mp" type="number" step="0.01" value="22" min="0.01" /></label>
+          <label>月付流量（GB/月）<input id="t3-mq" type="number" step="1" value="150" min="0.01" /></label>
+          <label>年付价格（元/年）<input id="t3-ap" type="number" step="0.01" value="120" min="0.01" /></label>
+          <label>年付每周期流量（GB/30天）<input id="t3-aq" type="number" step="1" value="66" min="0.01" /></label>
+          <label>你的每月实际流量需求（GB/月，可选）<input id="t3-demand" type="number" step="1" value="100" min="0" /></label>
+          <div class="tp-result" id="t3-out" aria-live="polite"></div>
+          <div class="tp-example">
+            <strong>提示：</strong>年付按 12 个周期计算全年总额度。付款金额差额仅反映账面支出差异；当两款套餐流量额度不同时，需结合自身每月实际流量需求判断是否够用。
+          </div>
+        </div>
+      )}
+
+      {tool.slug === 'multiplier-converter' && (
+        <div class="tp-form-grid">
+          <label>套餐标称流量（GB）<input id="t4-nom" type="number" step="1" value="120" min="0.01" /></label>
+          <label>节点计费倍率（x）<input id="t4-mult" type="number" step="0.1" value="2" min="0.1" /></label>
+          <div class="tp-result" id="t4-out" aria-live="polite"></div>
+          <div class="tp-example">
+            <strong>公式：</strong>实际可用物理流量 = 标称流量 ÷ 节点倍率。例如 120 GB 在 2 倍节点下实际可用 60 GB。
+          </div>
+        </div>
+      )}
+
+      {tool.slug === 'onetime-duration' && (
+        <div class="tp-form-grid">
+          <label>一次性流量包总量（GB）<input id="t5-total" type="number" step="1" value="100" min="0.01" /></label>
+          <label>预计每月消耗（GB/月）<input id="t5-use" type="number" step="1" value="15" min="0.01" /></label>
+          <div class="tp-result" id="t5-out" aria-live="polite"></div>
+          <div class="tp-example">
+            <strong>公式：</strong>预计可用月数 = 总流量 ÷ 月均消耗。购买前请确认流量包是否有到期期限。
+          </div>
+        </div>
+      )}
+
+      {tool.slug === 'bandwidth-download' && (
+        <div class="tp-form-grid">
+          <label>网络带宽（Mbps）<input id="t6-mbps" type="number" step="1" value="100" min="0.01" /></label>
+          <label>文件大小（GB）<input id="t6-gb" type="number" step="0.1" value="5" min="0.01" /></label>
+          <div class="tp-result" id="t6-out" aria-live="polite"></div>
+          <div class="tp-example">
+            <strong>公式：</strong>理论下载速度(MB/s) = Mbps ÷ 8；理论耗时(秒) = (文件大小GB × 1000) ÷ MB/s。例如 100 Mbps = 12.5 MB/s，传输 5 GB 理论约 400 秒。
+          </div>
+        </div>
+      )}
+
+      {tool.slug === 'monthly-traffic-estimator' && (
+        <div class="tp-form-grid">
+          <label>每日网页浏览与 AI 对话（小时）<input id="t7-web" type="number" step="0.5" value="3" min="0" /></label>
+          <label>每日 1080p 高清视频（小时）<input id="t7-hd" type="number" step="0.5" value="1" min="0" /></label>
+          <label>每日 4K 超清视频（小时）<input id="t7-4k" type="number" step="0.5" value="0" min="0" /></label>
+          <label>每日远程视频会议（小时）<input id="t7-meet" type="number" step="0.5" value="0.5" min="0" /></label>
+          <label>每月额外大文件下载（GB）<input id="t7-dl" type="number" step="1" value="15" min="0" /></label>
+          <div class="tp-result" id="t7-out" aria-live="polite"></div>
+          <div class="tp-example">
+            <strong>参考系数：</strong>网页/AI 约 0.12 GB/h、1080p 约 1.5 GB/h、4K 约 7.0 GB/h、视频会议约 0.8 GB/h。
+          </div>
+        </div>
+      )}
+
+      {tool.slug === 'brand-budget-assistant' && (
+        <div class="tp-form-grid">
+          <label>计费周期
+            <select id="t8-cycle">
+              <option value="monthly">月付方案</option>
+              <option value="annual">年付方案</option>
+              <option value="onetime">一次性不限时</option>
+            </select>
+          </label>
+          <label>预算上限（元）<input id="t8-budget" type="number" step="1" value="22" min="1" /></label>
+          <label>最低流量（GB）<input id="t8-quota" type="number" step="10" value="100" min="0" /></label>
+          <div id="t8-out" class="t8-results" aria-live="polite"></div>
+        </div>
+      )}
+    </section>
+
+    <aside class="tool-links">
+      <h2>切换其他工具</h2>
+      <div class="tl-chips">
+        {TOOLS.map((t) => (
+          <a href={`/tools/${t.slug}/`} class:list={['tl-chip', { 'is-cur': t.slug === tool.slug }]}>{t.shortTitle}</a>
+        ))}
+      </div>
+    </aside>
+  </div>
+</BaseLayout>
+
+<script define:vars={{ brandData, currentSlug: tool.slug }}>
+  (() => {
+    const MAX = 1e9;
+    const pos = (v) => Number.isFinite(v) && v > 0 && v <= MAX;
+    const nonNeg = (v) => Number.isFinite(v) && v >= 0 && v <= MAX;
+
+    if (currentSlug === 'per-gb-cost') {
+      const c = document.getElementById('t1-cycle');
+      const p = document.getElementById('t1-price');
+      const q = document.getElementById('t1-quota');
+      const out = document.getElementById('t1-out');
+      const calc = () => {
+        const price = Number(p.value);
+        const quota = Number(q.value);
+        if (!pos(price) || !pos(quota)) { out.innerHTML = '<span class="res-err">请输入大于 0 的有效金额与流量数值</span>'; return; }
+        const totalQuota = c.value === 'annual' ? quota * 12 : quota;
+        const unit = price / totalQuota;
+        out.innerHTML = `<strong>每 GB 成本：${unit.toFixed(3)} 元/GB</strong><span>（按 ${totalQuota} GB 总计算基数）</span>`;
+      };
+      [c, p, q].forEach((el) => el?.addEventListener('input', calc));
+      calc();
+    }
+
+    if (currentSlug === 'actual-usage-cost') {
+      const p = document.getElementById('t2-paid');
+      const u = document.getElementById('t2-used');
+      const out = document.getElementById('t2-out');
+      const calc = () => {
+        const paid = Number(p.value), used = Number(u.value);
+        if (!pos(paid) || !pos(used)) { out.innerHTML = '<span class="res-err">请输入大于 0 的支付金额与实际已用流量</span>'; return; }
+        out.innerHTML = `<strong>实际使用成本：${(paid / used).toFixed(3)} 元/GB</strong>`;
+      };
+      [p, u].forEach((el) => el?.addEventListener('input', calc));
+      calc();
+    }
+
+    if (currentSlug === 'monthly-vs-annual') {
+      const mp = document.getElementById('t3-mp'), mq = document.getElementById('t3-mq');
+      const ap = document.getElementById('t3-ap'), aq = document.getElementById('t3-aq');
+      const dm = document.getElementById('t3-demand');
+      const out = document.getElementById('t3-out');
+      const calc = () => {
+        const vMp = Number(mp.value), vMq = Number(mq.value), vAp = Number(ap.value), vAq = Number(aq.value);
+        const vDm = dm && dm.value !== '' ? Number(dm.value) : 0;
+        if (!pos(vMp) || !pos(vMq) || !pos(vAp) || !pos(vAq) || !nonNeg(vDm)) {
+          out.innerHTML = '<span class="res-err">请确保价格与流量均为大于 0 的有效数字</span>'; return;
+        }
+        const m12 = vMp * 12;
+        const diff = m12 - vAp;
+        const qDiff = Math.abs(vMq - vAq);
+        const mUnit = vMp / vMq;
+        const aUnit = vAp / (vAq * 12);
+        const aEq = vAp / 12;
+        const quotaNote = vMq !== vAq
+          ? `<br/>每个额度周期流量差 <strong>${qDiff} GB</strong>（上述比较仅为付款金额差异，两款套餐流量额度不同，不能直接判定年付一定更划算）。`
+          : '';
+        const warnings = [];
+        if (vDm > 0 && vDm > vAq) warnings.push(`年付每周期 ${vAq} GB 低于你的 ${vDm} GB/月需求（流量不足提示）`);
+        if (vDm > 0 && vDm > vMq) warnings.push(`月付 ${vMq} GB 低于你的 ${vDm} GB/月需求（流量不足提示）`);
+        const warnHtml = warnings.length ? `<br/><span class="res-err">⚠ ${warnings.join('；')}</span>` : '';
+        out.innerHTML = `<strong>月付方案全年付款 ${m12.toFixed(0)} 元 · 年付方案全年付款 ${vAp.toFixed(0)} 元（月均约 ¥${aEq.toFixed(2)}/月）</strong><br/>全年付款差额 ${Math.abs(diff).toFixed(0)} 元 · 月付单价 ${mUnit.toFixed(3)} 元/GB vs 年付单价 ${aUnit.toFixed(3)} 元/GB${quotaNote}${warnHtml}`;
+      };
+      [mp, mq, ap, aq, dm].forEach((el) => el?.addEventListener('input', calc));
+      calc();
+    }
+
+    if (currentSlug === 'multiplier-converter') {
+      const nom = document.getElementById('t4-nom'), mult = document.getElementById('t4-mult'), out = document.getElementById('t4-out');
+      const calc = () => {
+        const n = Number(nom.value), m = Number(mult.value);
+        if (!pos(n) || !pos(m)) { out.innerHTML = '<span class="res-err">请输入大于 0 的流量与倍率</span>'; return; }
+        out.innerHTML = `<strong>实际可用物理流量：${Number((n / m).toFixed(2))} GB</strong>`;
+      };
+      [nom, mult].forEach((el) => el?.addEventListener('input', calc));
+      calc();
+    }
+
+    if (currentSlug === 'onetime-duration') {
+      const tot = document.getElementById('t5-total'), use = document.getElementById('t5-use'), out = document.getElementById('t5-out');
+      const calc = () => {
+        const t = Number(tot.value), u = Number(use.value);
+        if (!pos(t) || !pos(u)) { out.innerHTML = '<span class="res-err">请输入大于 0 的总流量与月均消耗</span>'; return; }
+        out.innerHTML = `<strong>预计可用周期：${(t / u).toFixed(1)} 个月</strong>`;
+      };
+      [tot, use].forEach((el) => el?.addEventListener('input', calc));
+      calc();
+    }
+
+    if (currentSlug === 'bandwidth-download') {
+      const mbps = document.getElementById('t6-mbps'), gb = document.getElementById('t6-gb'), out = document.getElementById('t6-out');
+      const calc = () => {
+        const m = Number(mbps.value), g = Number(gb.value);
+        if (!pos(m) || !pos(g)) { out.innerHTML = '<span class="res-err">请输入大于 0 的带宽与文件大小</span>'; return; }
+        const speed = m / 8;
+        const sec = (g * 1000) / speed;
+        out.innerHTML = `<strong>理论速度：${speed.toFixed(2)} MB/s</strong> · 理论耗时：${sec.toFixed(1)} 秒（约 ${(sec / 60).toFixed(1)} 分钟）`;
+      };
+      [mbps, gb].forEach((el) => el?.addEventListener('input', calc));
+      calc();
+    }
+
+    if (currentSlug === 'monthly-traffic-estimator') {
+      const w = document.getElementById('t7-web'), hd = document.getElementById('t7-hd'), k4 = document.getElementById('t7-4k'), mt = document.getElementById('t7-meet'), dl = document.getElementById('t7-dl'), out = document.getElementById('t7-out');
+      const calc = () => {
+        const vw = Number(w.value), vhd = Number(hd.value), v4k = Number(k4.value), vmt = Number(mt.value), vdl = Number(dl.value);
+        if (!nonNeg(vw) || !nonNeg(vhd) || !nonNeg(v4k) || !nonNeg(vmt) || !nonNeg(vdl)) {
+          out.innerHTML = '<span class="res-err">请输入有效的非负数值</span>'; return;
+        }
+        const total = (vw * 0.12 + vhd * 1.5 + v4k * 7 + vmt * 0.8) * 30 + vdl;
+        out.innerHTML = `<strong>预估每月需求：约 ${Math.ceil(total)} GB/月</strong>`;
+      };
+      [w, hd, k4, mt, dl].forEach((el) => el?.addEventListener('input', calc));
+      calc();
+    }
+
+    if (currentSlug === 'brand-budget-assistant') {
+      const cy = document.getElementById('t8-cycle'), bg = document.getElementById('t8-budget'), qt = document.getElementById('t8-quota'), out = document.getElementById('t8-out');
+      const calc = () => {
+        const maxB = Number(bg.value), minQ = Number(qt.value);
+        if (!pos(maxB) || !nonNeg(minQ)) { out.innerHTML = '<p class="res-err">请输入有效预算与流量</p>'; return; }
+        const matched = brandData.filter((b) => {
+          const p = cy.value === 'monthly' ? b.monthlyPrice : cy.value === 'annual' ? b.annualPrice : b.onetimePrice;
+          const q = cy.value === 'monthly' ? b.monthlyQuota : cy.value === 'annual' ? b.annualMonthlyQuota : b.onetimeQuota;
+          if (p === null || p > maxB) return false;
+          if (minQ > 0 && (q === null || q < minQ)) return false;
+          return true;
+        });
+        out.innerHTML = matched.length
+          ? matched.map((b) => `<a href="/brands/${b.id}/" class="t8-item"><strong>${b.name}</strong><span>价格 ¥${cy.value === 'monthly' ? b.monthlyPrice : cy.value === 'annual' ? b.annualPrice : b.onetimePrice} · 优惠码：${b.coupon}</span></a>`).join('')
+          : '<p class="res-err">当前条件暂无匹配品牌，可适当提高预算或放宽流量下限。</p>';
+      };
+      [cy, bg, qt].forEach((el) => el?.addEventListener('input', calc));
+      calc();
+    }
+  })();
+</script>
+
+<style>
+  .tool-wrap { padding-block: 26px 56px; max-width: 860px; }
+  .tool-head { margin-bottom: 20px; }
+  .tool-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--color-sky-light); color: var(--color-primary); font-size: 0.8rem; font-weight: 700; margin-bottom: 8px; }
+  .tool-head h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 2.5vw, 2rem); }
+  .tool-head p { margin: 0; color: var(--color-ink-muted); }
+  .tool-panel { background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-card); }
+  .tp-form-grid { display: grid; gap: 14px; min-width: 0; }
+  .tp-form-grid label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 0.92rem; min-width: 0; }
+  .tp-form-grid input, .tp-form-grid select { width: 100%; max-width: 100%; min-width: 0; min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--color-border-strong); background: var(--color-cloud-white); color: var(--color-ink); }
+  .tp-result { padding: 16px; border-radius: var(--radius-md); background: var(--color-sky-light); color: var(--color-ink); font-size: 1.05rem; }
+  .tp-example { font-size: 0.88rem; color: var(--color-ink-muted); background: var(--color-cream); padding: 12px 14px; border-radius: 10px; }
+  :global(.res-err) { color: var(--color-sunset); font-weight: 700; }
+  .t8-results { display: grid; gap: 8px; }
+  :global(.t8-item) { display: flex; justify-content: space-between; padding: 12px 14px; border-radius: 10px; background: var(--color-cloud-white); border: 1px solid var(--color-border); color: var(--color-ink); }
+  .tool-links { margin-top: 28px; }
+  .tool-links h2 { font-size: 1.05rem; margin-bottom: 10px; }
+  .tl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tl-chip { padding: 6px 12px; border-radius: 999px; background: var(--color-surface); border: 1px solid var(--color-border-strong); font-size: 0.86rem; color: var(--color-ink); }
+  .tl-chip.is-cur { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+</style>

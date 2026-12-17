@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+
+const faqs = [
+  { q: '翻墙之家收录的套餐价格和流量额度依据什么？', a: '所有品牌价格、流量额度、优惠码及限制条款均依据已核实的公开套餐资料整理，并在品牌档案与价格库中注明周期与备注。' },
+  { q: '为什么部分品牌没有显示每 GB 成本？', a: '部分品牌（如大佬云、唯兔云、无忧链接）当前未公布具体月度或总流量额度。本站对未知流量标注“暂未公布”并用长横线显示单位成本，不将其纳入单价排序。' },
+  { q: '月付、年付与一次性不限时套餐如何取舍？', a: '首次尝试建议优先选择月付；长期固定轻量使用（每月 50–70GB）可对照光年梯 89 元/年、暮光加速 109 元/年或快狸森狸 120 元/年；仅作备用或低频查询可考虑一次性流量包。' },
+  { q: '推广链接与优惠码如何使用？', a: '点击品牌主页按钮可跳转至保留完整推广参数的对应品牌入口；结算时填写对应优惠码（如快狸 kl888、极连云 jly888、光年梯 gnt80），最终抵扣金额以结算页实际显示为准。' },
+  { q: '本站是否提供代理软件下载或账号代购？', a: '不提供软件二进制托管、账号代购或代充服务。客户端指南仅说明各平台软件原理、订阅机制与公开获取渠道。' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout title="常见问题（FAQ）｜翻墙之家" description="解答机场推荐、套餐周期、每 GB 成本计算、优惠码使用与客户端配置常见疑问。" jsonLd={faqSchema}>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '常见问题', url: '/faq/' }]} />
+    <header class="page-head">
+      <h1>常见问题解答</h1>
+      <p class="page-lead">汇总读者在对比套餐、查看排行榜与导入订阅时最常遇到的问题。</p>
+    </header>
+    <div class="faq-stack">
+      {faqs.map((f) => (
+        <article class="faq-card">
+          <h2>{f.q}</h2>
+          <p>{f.a}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-block: 28px 56px; max-width: 860px; }
+  .page-head { margin-bottom: 24px; }
+  .faq-stack { display: grid; gap: 14px; }
+  .faq-card { padding: 20px; border-radius: var(--radius-md); background: var(--color-surface); border: 1px solid var(--color-border); }
+  .faq-card h2 { margin: 0 0 8px; font-size: 1.08rem; color: var(--color-primary); }
+  .faq-card p { margin: 0; color: var(--color-ink-muted); line-height: 1.7; }
+</style>

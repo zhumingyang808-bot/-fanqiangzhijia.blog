@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-prod/
+.astro/
+reports/
+.DS_Store
+*.log
+*.zip
+tmp/
+.env
+.env.*
+!.env.example

@@ -1,0 +1,97 @@
+---
+import { PLANS } from '../../data/plans';
+
+const under20Count = PLANS.filter((p) => p.cycle === 'monthly' && p.priceYuan <= 20).length;
+const under30Count = PLANS.filter((p) => p.cycle === 'monthly' && p.priceYuan <= 30).length;
+const annualCount = PLANS.filter((p) => p.cycle === 'annual').length;
+const onetimeCount = PLANS.filter((p) => p.cycle === 'onetime').length;
+
+const routes = [
+  {
+    stamp: '经济轻装 · 20元以内',
+    count: `${under20Count} 档方案`,
+    rep: '光速云 17元/110GB · 极连云 18元/100GB · 暮光 20元/120GB',
+    audience: '首次试水或月均消耗 100GB 以内',
+    limit: '部分低价档未单列节点倍率与并发数',
+    href: '/budget/#under-20',
+    tone: 'sky',
+  },
+  {
+    stamp: '日常出行 · 30元以内',
+    count: `${under30Count} 档方案`,
+    rep: '快狸小狸 22元/150GB · 微风 25元/200GB · 飞猫 25元/150GB',
+    audience: '日常办公、多设备浏览与高频 AI 对话',
+    limit: '需留意各品牌月度刷新周期与倍率规则',
+    href: '/budget/#around-30',
+    tone: 'teal',
+  },
+  {
+    stamp: '长期轻量 · 年付套餐',
+    count: `${annualCount} 档方案`,
+    rep: '光年梯 89元/年 · 暮光 109元/年 · 快狸森狸 120元/年',
+    audience: '每月稳定 50–70GB、不愿按月续费',
+    limit: '一次性预付全年费用，月额度不可跨月结转',
+    href: '/annual-plans/',
+    tone: 'sun',
+  },
+  {
+    stamp: '灵活备用 · 一次性流量',
+    count: `${onetimeCount} 档方案`,
+    rep: '快狸狸王 99元/100GB · 光速云 147元/247GB · U1S1 168元/288GB',
+    audience: '低频间歇使用或作为主力防失联备线',
+    limit: '用完为止，高单价不适合主力看 4K 视频',
+    href: '/one-time-plans/',
+    tone: 'forest',
+  },
+];
+---
+
+<section id="sec-budget" class="budget-section container" aria-labelledby="heading-budget">
+  <div class="section-head">
+    <div>
+      <span class="section-eyebrow">四条云端旅行路线</span>
+      <h2 id="heading-budget" class="section-title">按预算和流量选择机场</h2>
+      <p class="section-subtitle">
+        每条路线均展示真实符合条件的套餐数量、代表方案、适用人群与主要限制，点击直达对应筛选结果。
+      </p>
+    </div>
+    <a href="/budget/" class="btn btn-outline">预算筛选中心</a>
+  </div>
+
+  <div class="budget-grid">
+    {routes.map((r) => (
+      <article class:list={['passport-card', `tone-${r.tone}`]}>
+        <div class="pc-top">
+          <span class="passport-stamp">{r.stamp}</span>
+          <span class="pc-count tabular-nums">{r.count}</span>
+        </div>
+        <p class="pc-rep"><strong>代表方案：</strong>{r.rep}</p>
+        <p class="pc-meta"><strong>适用人群：</strong>{r.audience}</p>
+        <p class="pc-meta pc-limit"><strong>主要限制：</strong>{r.limit}</p>
+        <a href={r.href} class="passport-link">查看筛选结果 →</a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .budget-section { padding-block: 28px; }
+  .budget-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .passport-card { display: flex; flex-direction: column; padding: 18px; border-radius: var(--radius-md); border: 1.5px solid var(--color-border); background: #FFFFFF; }
+  .passport-card.tone-sky { background: linear-gradient(180deg, #F0F8FF 0%, #FFFFFF 100%); }
+  .passport-card.tone-teal { background: linear-gradient(180deg, #EEFAF8 0%, #FFFFFF 100%); }
+  .passport-card.tone-sun { background: linear-gradient(180deg, #FFF5EA 0%, #FFFFFF 100%); }
+  .passport-card.tone-forest { background: linear-gradient(180deg, #EFF8F3 0%, #FFFFFF 100%); }
+  .pc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; }
+  .passport-stamp { padding: 3px 9px; border: 1.5px dashed currentColor; border-radius: 6px; font-size: 0.76rem; font-weight: 700; color: var(--color-primary-text); }
+  .passport-card.tone-sun .passport-stamp { color: #B84D0C; }
+  .passport-card.tone-teal .passport-stamp { color: var(--color-teal-dark); }
+  .passport-card.tone-forest .passport-stamp { color: var(--color-forest-dark); }
+  .pc-count { font-size: 0.78rem; font-weight: 700; color: var(--color-ink-muted); }
+  .pc-rep { margin: 0 0 8px; font-size: 0.88rem; color: var(--color-ink); line-height: 1.55; }
+  .pc-meta { margin: 0 0 6px; font-size: 0.84rem; color: var(--color-ink-muted); line-height: 1.5; }
+  .pc-limit { flex: 1; margin-bottom: 14px; }
+  .passport-link { font-weight: 700; font-size: 0.88rem; color: var(--color-primary-text); }
+  @media (max-width: 1024px) { .budget-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .budget-grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,432 @@
+---
+import { SITE } from '../../data/site';
+import { getSkySrcSet } from '../../data/skyAssets';
+
+export interface Props {
+  brandCount: number;
+  planCount: number;
+  articleCount: number;
+  toolCount: number;
+}
+
+const { brandCount, planCount, articleCount, toolCount } = Astro.props;
+---
+
+<section id="sec-hero" class="sky-hero" aria-label="云端旅行首屏">
+  <!-- 桌面端全宽五层天空背景（仅左侧局部浅色渐变，右侧保持原始鲜明色彩） -->
+  <div class="sky-hero-bg desktop-only-bg" aria-hidden="true">
+    <picture>
+      <source type="image/avif" srcset={getSkySrcSet('sky-home', 'avif')} sizes="100vw" />
+      <source type="image/webp" srcset={getSkySrcSet('sky-home', 'webp')} sizes="100vw" />
+      <img
+        src="/images/sky/sky-home-1344.webp"
+        alt=""
+        width="1344"
+        height="756"
+        fetchpriority="high"
+        decoding="sync"
+        class="sky-hero-img"
+      />
+    </picture>
+    <div class="sky-hero-left-wash"></div>
+    <div class="sky-hero-bottom-mist"></div>
+  </div>
+
+  <!-- 4D 独立动态分层元素 -->
+  <div class="sky-4d-layer" aria-hidden="true" id="sky-4d-layer">
+    <div class="sky-sun-glow"></div>
+    <svg class="sky-cloud sky-cloud-1" viewBox="0 0 220 72" fill="none">
+      <path d="M24 58c-11 0-20-8-20-18s9-18 20-18c3 0 6 .7 8.5 2C38 11 51 4 66 4c19 0 35 12 39 29 3-1 6.5-1.5 10-1.5 15 0 27 11 27 24.5S130 58 115 58H24z" fill="rgba(255,255,255,0.72)"/>
+    </svg>
+    <svg class="sky-cloud sky-cloud-2" viewBox="0 0 180 60" fill="none">
+      <path d="M20 48c-9 0-16-6.5-16-14.5S11 19 20 19c2.5 0 5 .5 7 1.6C32 9 43 3 56 3c16 0 29 10 32 24 2.5-.8 5.2-1.2 8-1.2 12 0 22 9 22 20.2S108 48 96 48H20z" fill="rgba(255,255,255,0.6)"/>
+    </svg>
+    <svg class="sky-flight-arc" viewBox="0 0 420 180" fill="none">
+      <path
+        d="M20 148 Q 160 110, 260 66 T 396 22"
+        stroke="rgba(14, 90, 166, 0.32)"
+        stroke-width="2"
+        stroke-dasharray="6 6"
+        stroke-linecap="round"
+      />
+      <g class="sky-paper-plane">
+        <path d="M0 10 L26 0 L15 22 L10 14 Z" fill="#FFFFFF" stroke="#0E5AA6" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M10 14 L26 0" stroke="#FF9845" stroke-width="1.2"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 移动与桌面共用结构化内容 -->
+  <div class="container sky-hero-container">
+    <div class="sky-hero-content">
+      <div class="sky-year-badge">
+        <span class="sky-badge-dot" aria-hidden="true"></span>
+        <span>{SITE.yearBadge}</span>
+        <span class="sky-slogan-inline">· {SITE.slogan}</span>
+      </div>
+
+      <h1 class="sky-hero-title no-orphan-title">机场推荐与翻墙软件指南</h1>
+
+      <p class="sky-hero-desc">
+        比较机场价格、流量额度与线路特点，了解主流翻墙软件和客户端的使用条件，找到适合自己预算与设备的网络方案。
+      </p>
+
+      <!-- 移动端独立清晰插画视窗（位于标题简介与搜索框之间，无遮挡） -->
+      <div class="mobile-hero-scene">
+        <picture>
+          <source type="image/avif" srcset={getSkySrcSet('sky-home', 'avif')} sizes="100vw" />
+          <source type="image/webp" srcset={getSkySrcSet('sky-home', 'webp')} sizes="100vw" />
+          <img
+            src="/images/sky/sky-home-768.webp"
+            alt="云端旅行漂浮岛屿、蓝色小屋、热气球与瀑布插画"
+            width="768"
+            height="432"
+            fetchpriority="high"
+            decoding="sync"
+          />
+        </picture>
+        <div class="mhs-fade-top" aria-hidden="true"></div>
+        <div class="mhs-fade-bottom" aria-hidden="true"></div>
+      </div>
+
+      <form action="/search/" method="get" class="sky-hero-search" role="search">
+        <label for="hero-search-input" class="sr-only">搜索机场品牌、套餐、软件或常见问题</label>
+        <input
+          id="hero-search-input"
+          name="q"
+          type="search"
+          placeholder="搜索机场品牌、套餐、软件或常见问题"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary sky-search-submit">搜索</button>
+      </form>
+
+      <div class="sky-hero-actions">
+        <a href="/ranking/" class="btn btn-sunset">查看机场排行榜</a>
+        <a href="/prices/" class="btn btn-outline">对比套餐价格</a>
+      </div>
+
+      <div class="sky-quick-entries" aria-label="快捷入口">
+        <a href="/articles/beginner-network-subscription-guide/" class="sky-quick-pill">新手怎么选</a>
+        <a href="/budget/#under-20" class="sky-quick-pill">20元以内</a>
+        <a href="/one-time-plans/" class="sky-quick-pill">不限时流量</a>
+        <a href="/clients/" class="sky-quick-pill">客户端指南</a>
+      </div>
+
+      <dl class="sky-hero-stats">
+        <div class="sky-stat-item">
+          <dt>品牌</dt>
+          <dd class="tabular-nums">{brandCount} 家</dd>
+        </div>
+        <div class="sky-stat-item">
+          <dt>套餐</dt>
+          <dd class="tabular-nums">{planCount} 档</dd>
+        </div>
+        <div class="sky-stat-item">
+          <dt>文章</dt>
+          <dd class="tabular-nums">{articleCount} 篇</dd>
+        </div>
+        <div class="sky-stat-item">
+          <dt>工具</dt>
+          <dd class="tabular-nums">{toolCount} 款</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const layer = document.getElementById('sky-4d-layer');
+    if (!layer) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isSmall = window.innerWidth < 960;
+    if (prefersReduced || isSmall) return;
+
+    const startMotion = () => {
+      layer.classList.add('is-animated');
+      const hero = document.getElementById('sec-hero');
+      if (!hero) return;
+
+      let raf = 0;
+      let targetX = 0;
+      let targetY = 0;
+
+      hero.addEventListener('pointermove', (e) => {
+        if (document.hidden) return;
+        const rect = hero.getBoundingClientRect();
+        targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+        targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+        if (!raf) {
+          raf = requestAnimationFrame(() => {
+            layer.style.transform = `translate3d(${targetX.toFixed(1)}px, ${targetY.toFixed(1)}px, 0)`;
+            raf = 0;
+          });
+        }
+      });
+
+      hero.addEventListener('pointerleave', () => {
+        layer.style.transform = 'translate3d(0, 0, 0)';
+      });
+    };
+
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(startMotion, { timeout: 1200 });
+    } else {
+      setTimeout(startMotion, 300);
+    }
+  })();
+</script>
+
+<style>
+  .sky-hero {
+    position: relative;
+    min-height: 660px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #F8FCFF 0%, #DCF3FF 60%, #9FD8FA 100%);
+  }
+  .sky-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .sky-hero-bg picture,
+  .sky-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+  /* 仅左侧局部浅色渐变，保证右侧 57% 天空与岛屿保持饱满原始色彩 */
+  .sky-hero-left-wash {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(248, 252, 255, 0.94) 0%,
+      rgba(248, 252, 255, 0.85) 34%,
+      rgba(220, 243, 255, 0.36) 47%,
+      rgba(220, 243, 255, 0) 58%
+    );
+  }
+  .sky-hero-bottom-mist {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 76px;
+    background: linear-gradient(180deg, rgba(248, 252, 255, 0) 0%, #F8FCFF 100%);
+  }
+
+  .mobile-hero-scene {
+    display: none;
+  }
+
+  /* 4D 动态层 */
+  .sky-4d-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    transition: transform 0.35s ease-out;
+  }
+  .sky-sun-glow {
+    position: absolute;
+    top: -60px;
+    right: 12%;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 152, 69, 0.22) 0%, rgba(255, 152, 69, 0) 70%);
+  }
+  .sky-cloud { position: absolute; opacity: 0.75; }
+  .sky-cloud-1 { top: 14%; right: 26%; width: 190px; }
+  .sky-cloud-2 { bottom: 18%; right: 8%; width: 150px; }
+  .sky-flight-arc { position: absolute; top: 12%; right: 16%; width: 340px; height: 150px; overflow: visible; }
+  .sky-paper-plane { transform: translate(230px, 52px); }
+
+  .sky-4d-layer.is-animated .sky-sun-glow { animation: sunPulse 7s ease-in-out infinite; }
+  .sky-4d-layer.is-animated .sky-cloud-1 { animation: cloudDrift 18s ease-in-out infinite alternate; }
+  .sky-4d-layer.is-animated .sky-cloud-2 { animation: cloudDrift 24s ease-in-out infinite alternate-reverse; }
+  .sky-4d-layer.is-animated .sky-paper-plane { animation: planeGlide 8s ease-in-out infinite alternate; }
+
+  @keyframes sunPulse { 0%, 100% { transform: scale(1); opacity: 0.75; } 50% { transform: scale(1.1); opacity: 1; } }
+  @keyframes cloudDrift { 0% { transform: translateX(-12px); } 100% { transform: translateX(18px); } }
+  @keyframes planeGlide { 0% { transform: translate(110px, 102px) rotate(-6deg); } 100% { transform: translate(310px, 28px) rotate(4deg); } }
+
+  /* 前景内容 */
+  .sky-hero-container {
+    position: relative;
+    z-index: 2;
+    padding-block: 40px 52px;
+  }
+  .sky-hero-content {
+    max-width: 530px;
+  }
+  .sky-year-badge {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--color-border-strong);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-primary-text);
+    box-shadow: 0 4px 12px rgba(22, 120, 210, 0.08);
+    margin-bottom: 14px;
+  }
+  .sky-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-sun); }
+  .sky-slogan-inline { color: var(--color-ink-muted); font-weight: 500; }
+  .sky-hero-title {
+    margin: 0 0 12px;
+    font-size: clamp(1.75rem, 3.1vw, 2.65rem);
+    line-height: 1.24;
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+  .sky-hero-desc {
+    margin: 0 0 20px;
+    font-size: 1rem;
+    line-height: 1.68;
+    color: var(--color-ink-muted);
+  }
+  .sky-hero-search {
+    display: flex;
+    gap: 8px;
+    padding: 5px;
+    border-radius: var(--radius-pill);
+    background: #FFFFFF;
+    border: 1.5px solid var(--color-border-strong);
+    box-shadow: var(--shadow-sky);
+    margin-bottom: 14px;
+  }
+  .sky-hero-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    padding: 8px 14px;
+    color: var(--color-ink);
+    font-size: 0.94rem;
+  }
+  .sky-hero-search input:focus { outline: none; }
+  .sky-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sky-quick-entries {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .sky-quick-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 13px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--color-border-strong);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .sky-quick-pill:hover { background: var(--color-primary-text); color: #fff; border-color: var(--color-primary-text); }
+  .sky-hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--color-border);
+  }
+  .sky-stat-item { display: flex; flex-direction: column-reverse; gap: 2px; }
+  .sky-stat-item dt { font-size: 0.78rem; color: var(--color-ink-muted); }
+  .sky-stat-item dd { margin: 0; font-size: 1.04rem; font-weight: 800; color: var(--color-primary-text); }
+
+  /* 移动端独立首屏构图 */
+  @media (max-width: 960px) {
+    .sky-hero {
+      min-height: auto;
+      background: linear-gradient(180deg, #E8F6FF 0%, #F8FCFF 100%);
+    }
+    .desktop-only-bg,
+    .sky-4d-layer {
+      display: none;
+    }
+    .sky-hero-container {
+      padding-block: 16px 24px;
+    }
+    .sky-hero-content {
+      max-width: 100%;
+    }
+    .sky-hero-title {
+      font-size: clamp(1.7rem, 6.2vw, 2.1rem);
+      margin-bottom: 8px;
+    }
+    .sky-hero-desc {
+      font-size: 0.93rem;
+      line-height: 1.58;
+      margin-bottom: 12px;
+    }
+    .mobile-hero-scene {
+      display: block;
+      position: relative;
+      height: 215px;
+      margin: 0 -16px 14px;
+      overflow: hidden;
+    }
+    .mobile-hero-scene picture,
+    .mobile-hero-scene img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 86% 48%;
+    }
+    .mhs-fade-top {
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 28px;
+      background: linear-gradient(180deg, #EFF8FF 0%, rgba(239, 248, 255, 0) 100%);
+    }
+    .mhs-fade-bottom {
+      position: absolute;
+      bottom: 0; left: 0; right: 0; height: 32px;
+      background: linear-gradient(0deg, #F8FCFF 0%, rgba(248, 252, 255, 0) 100%);
+    }
+    .sky-hero-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .sky-quick-entries {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .sky-hero-stats {
+      grid-template-columns: repeat(2, 1fr);
+      padding: 10px 12px;
+    }
+    .sky-stat-item {
+      flex-direction: row-reverse;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 6px;
+      background: var(--color-cloud-white);
+      border-radius: 8px;
+    }
+    .sky-slogan-inline {
+      display: none;
+    }
+  }
+</style>

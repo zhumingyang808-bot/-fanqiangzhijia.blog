@@ -1,0 +1,76 @@
+---
+import { BRANDS } from '../../data/brands';
+---
+
+<section id="sec-brands" class="brands-preview container" aria-labelledby="heading-brands">
+  <div class="section-head">
+    <div>
+      <span class="section-eyebrow">云端目的地索引 · 30 家品牌名录</span>
+      <h2 id="heading-brands" class="section-title">30 家品牌数据库精选入口</h2>
+      <p class="section-subtitle">
+        每家品牌均有独立档案页与可核对的入门价格、流量口径及优惠码记录，可输入名称实时定位。
+      </p>
+    </div>
+    <div class="bdp-tools">
+      <label for="home-brand-filter" class="sr-only">按品牌名筛选名录</label>
+      <input id="home-brand-filter" type="search" placeholder="输入品牌名快速筛选..." class="bdp-input" />
+      <a href="/brands/" class="btn btn-primary">全部 {BRANDS.length} 家</a>
+    </div>
+  </div>
+
+  <div class="manifest-grid" id="home-manifest-grid">
+    {BRANDS.map((b) => (
+      <a href={`/brands/${b.id}/`} class="manifest-chip" data-brand-name={b.name.toLowerCase()}>
+        <img src={`/icons/brands/${b.id}.svg`} alt="" width="34" height="34" loading="lazy" />
+        <div class="manifest-chip-info">
+          <span class="manifest-name">{b.name}</span>
+          <span class="manifest-meta tabular-nums">
+            {b.entryMonthlyPrice !== null
+              ? `¥${b.entryMonthlyPrice}/月`
+              : b.entryOnetimePrice !== null
+              ? `¥${b.entryOnetimePrice} 一次性`
+              : '查看档案'}
+          </span>
+        </div>
+        <span class="manifest-rank tabular-nums">#{String(b.rank).padStart(2, '0')}</span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const input = document.getElementById('home-brand-filter');
+    const grid = document.getElementById('home-manifest-grid');
+    if (!input || !grid) return;
+    const chips = Array.from(grid.querySelectorAll('.manifest-chip'));
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      chips.forEach((c) => {
+        const name = c.getAttribute('data-brand-name') || '';
+        c.hidden = Boolean(q && !name.includes(q));
+      });
+    });
+  })();
+</script>
+
+<style>
+  .brands-preview { padding-block: 32px; }
+  .bdp-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .bdp-input { min-height: 42px; padding: 8px 14px; border-radius: var(--radius-pill); border: 1.5px solid var(--color-border-strong); background: #FFFFFF; font-size: 0.9rem; width: 210px; }
+  .manifest-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .manifest-chip {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+    border-radius: var(--radius-md); background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-ink);
+  }
+  .manifest-chip[hidden] { display: none; }
+  .manifest-chip:hover { border-color: var(--color-primary-text); background: var(--color-primary-soft); }
+  .manifest-chip img { border-radius: 9px; flex-shrink: 0; }
+  .manifest-chip-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+  .manifest-name { font-weight: 700; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .manifest-meta { font-size: 0.78rem; color: var(--color-ink-muted); }
+  .manifest-rank { font-family: var(--font-mono); font-size: 0.74rem; color: var(--color-primary-text); font-weight: 700; }
+  @media (max-width: 1080px) { .manifest-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 680px) { .manifest-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 440px) { .manifest-grid { grid-template-columns: 1fr; } }
+</style>

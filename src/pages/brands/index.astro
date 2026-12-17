@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import { BRANDS } from '../../data/brands';
+import { calcUnitCostPerGb } from '../../lib/pricing';
+---
+
+<BaseLayout
+  title="30 家机场品牌数据库｜档案、套餐与优惠码汇总｜翻墙之家"
+  description="收录 30 家独立机场品牌档案，提供入门价格、流量额度、线路标注、优惠码及官网直达入口。"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '品牌数据库', url: '/brands/' }]} />
+
+    <header class="page-head">
+      <h1>30 家品牌数据库</h1>
+      <p class="page-lead">
+        每家品牌均保留原始访问入口与可核对的套餐参数。以下识别图标均为翻墙之家原创区分图形，不冒充官方商标。
+      </p>
+    </header>
+
+    <div class="brands-grid">
+      {BRANDS.map((b) => {
+        const mUnit = calcUnitCostPerGb(b.entryMonthlyPrice, b.entryMonthlyQuotaGb);
+        return (
+          <article class="brand-card">
+            <div class="bc-top">
+              <img src={`/icons/brands/${b.id}.svg`} alt={`${b.name}图标`} width="42" height="42" loading="lazy" />
+              <div class="bc-titles">
+                <span class="bc-rank tabular-nums">#{String(b.rank).padStart(2, '0')}</span>
+                <h2><a href={`/brands/${b.id}/`}>{b.name}</a></h2>
+              </div>
+            </div>
+            <p class="bc-tag">{b.tagline}</p>
+            <dl class="bc-meta">
+              <div>
+                <dt>入门价格</dt>
+                <dd class="tabular-nums">
+                  {b.entryMonthlyPrice !== null
+                    ? `¥${b.entryMonthlyPrice}/月`
+                    : b.entryOnetimePrice !== null
+                    ? `¥${b.entryOnetimePrice} 一次性`
+                    : '查看详情'}
+                </dd>
+              </div>
+              <div>
+                <dt>每 GB 成本</dt>
+                <dd class="tabular-nums">{b.entryMonthlyPrice !== null ? mUnit.formatted : '见一次性/年付'}</dd>
+              </div>
+              <div>
+                <dt>优惠码</dt>
+                <dd>{b.couponCode ? <code>{b.couponCode}</code> : '暂无'}</dd>
+              </div>
+            </dl>
+            <div class="bc-actions">
+              <a href={`/brands/${b.id}/`} class="btn btn-outline bc-btn">查看档案</a>
+              <a href={b.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer" class="btn btn-primary bc-btn">官网入口</a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-block: 28px 56px; }
+  .page-head { margin-bottom: 24px; }
+  .page-head h1 { margin: 0 0 8px; }
+  .page-lead { margin: 0; color: var(--color-ink-muted); max-width: 68ch; }
+  .brands-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .brand-card {
+    display: flex; flex-direction: column; padding: 18px;
+    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  }
+  .bc-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .bc-top img { border-radius: 10px; }
+  .bc-rank { font-family: var(--font-mono); font-size: 0.78rem; color: var(--color-primary); font-weight: 700; }
+  .bc-titles h2 { margin: 0; font-size: 1.12rem; }
+  .bc-titles h2 a { color: var(--color-ink); }
+  .bc-tag { margin: 0 0 14px; font-size: 0.88rem; color: var(--color-ink-secondary); flex: 1; }
+  .bc-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 14px; padding: 10px; background: var(--color-cloud-white); border-radius: var(--radius-sm); }
+  .bc-meta dt { font-size: 0.72rem; color: var(--color-ink-secondary); }
+  .bc-meta dd { margin: 2px 0 0; font-size: 0.84rem; font-weight: 700; }
+  .bc-actions { display: flex; gap: 8px; }
+  .bc-btn { flex: 1; min-height: 38px; padding: 6px 12px; font-size: 0.85rem; }
+  @media (max-width: 960px) { .brands-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .brands-grid { grid-template-columns: 1fr; } }
+</style>

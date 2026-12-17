@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import { PLANS } from '../../data/plans';
+import { calcAnnualTotalQuota, calcUnitCostPerGb } from '../../lib/pricing';
+
+const annual = PLANS.filter((p) => p.cycle === 'annual');
+---
+
+<BaseLayout
+  title="年付机场套餐对比（89元、109元、120元全解析）｜翻墙之家"
+  description="对比光年梯 89元/年、暮光加速 109元/年与快狸森狸 120元/年的真实全年流量额度、月均折算成本与适用人群。"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '年付套餐专场', url: '/annual-plans/' }]} />
+
+    <header class="page-head">
+      <h1>年付机场套餐对比</h1>
+      <p class="page-lead">年付套餐同时展示真实年付总金额与有依据的月均折算，并按 12 个周期总流量计算每 GB 成本。</p>
+    </header>
+
+    <div class="table-scroll-wrap">
+      <table>
+        <thead>
+          <tr><th>品牌</th><th>套餐名称</th><th>真实年付额</th><th>月均折算</th><th>每月 / 全年总流量</th><th>每 GB 成本</th><th>备注</th></tr>
+        </thead>
+        <tbody>
+          {annual.map((p) => {
+            const total = calcAnnualTotalQuota(p.quotaGb);
+            return (
+              <tr>
+                <td><a href={`/brands/${p.brandId}/`}><strong>{p.brandName}</strong></a></td>
+                <td>{p.name}</td>
+                <td class="tabular-nums">¥{p.priceYuan}/年</td>
+                <td class="tabular-nums">约 ¥{(p.priceYuan / 12).toFixed(2)}/月</td>
+                <td class="tabular-nums">{p.quotaGb} GB/月（{total} GB/年）</td>
+                <td class="tabular-nums">{calcUnitCostPerGb(p.priceYuan, total).formatted}</td>
+                <td>{p.notes || p.lineFeature}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-block: 28px 56px; }
+  .page-head { margin-bottom: 24px; }
+</style>

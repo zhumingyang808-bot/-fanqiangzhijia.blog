@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import { PLANS } from '../../data/plans';
+import { calcAnnualTotalQuota, calcUnitCostPerGb } from '../../lib/pricing';
+
+const monthly = PLANS.filter((p) => p.cycle === 'monthly');
+const annual = PLANS.filter((p) => p.cycle === 'annual');
+const onetime = PLANS.filter((p) => p.cycle === 'onetime');
+const mixed = PLANS.filter((p) => p.cycle === 'mixed');
+---
+
+<BaseLayout
+  title="机场套餐价格库（月付、年付、一次性全览）｜翻墙之家"
+  description="汇总 30 家机场品牌共 42 档真实套餐价格、流量额度与每 GB 成本核算，按月付、年付、一次性严格分组。"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '套餐价格库', url: '/prices/' }]} />
+
+    <header class="page-head">
+      <h1>机场套餐价格库（共 {PLANS.length} 档）</h1>
+      <p class="page-lead">所有单位成本均按真实计费周期分别计算；暂未公布流量的套餐标注为“暂未公布”且不参与单价排序。</p>
+    </header>
+
+    <section class="pr-sec">
+      <h2>一、月付套餐（{monthly.length} 档）</h2>
+      <div class="table-scroll-wrap">
+        <table>
+          <thead><tr><th>品牌</th><th>套餐</th><th>原价</th><th>流量</th><th>每 GB 成本</th><th>线路 / 备注</th></tr></thead>
+          <tbody>
+            {monthly.map((p) => (
+              <tr>
+                <td><a href={`/brands/${p.brandId}/`}><strong>{p.brandName}</strong></a></td>
+                <td>{p.name}</td>
+                <td class="tabular-nums">¥{p.priceYuan}/月</td>
+                <td class="tabular-nums">{p.quotaGb !== null ? `${p.quotaGb} GB` : '暂未公布'}</td>
+                <td class="tabular-nums">{calcUnitCostPerGb(p.priceYuan, p.quotaGb).formatted}</td>
+                <td>{p.notes || p.lineFeature}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pr-sec">
+      <h2>二、年付套餐（{annual.length} 档）</h2>
+      <div class="table-scroll-wrap">
+        <table>
+          <thead><tr><th>品牌</th><th>套餐</th><th>年付总额</th><th>月均折算</th><th>全年额度</th><th>每 GB 成本</th></tr></thead>
+          <tbody>
+            {annual.map((p) => {
+              const total = calcAnnualTotalQuota(p.quotaGb);
+              return (
+                <tr>
+                  <td><a href={`/brands/${p.brandId}/`}><strong>{p.brandName}</strong></a></td>
+                  <td>{p.name}</td>
+                  <td class="tabular-nums">¥{p.priceYuan}/年</td>
+                  <td class="tabular-nums">约 ¥{(p.priceYuan / 12).toFixed(2)}/月</td>
+                  <td class="tabular-nums">{p.quotaGb} GB/月（{total} GB）</td>
+                  <td class="tabular-nums">{calcUnitCostPerGb(p.priceYuan, total).formatted}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pr-sec">
+      <h2>三、一次性不限时套餐（{onetime.length} 档）</h2>
+      <div class="table-scroll-wrap">
+        <table>
+          <thead><tr><th>品牌</th><th>套餐</th><th>售价</th><th>周期口径</th><th>包含流量</th><th>每 GB 成本</th><th>备注</th></tr></thead>
+          <tbody>
+            {onetime.map((p) => (
+              <tr>
+                <td><a href={`/brands/${p.brandId}/`}><strong>{p.brandName}</strong></a></td>
+                <td>{p.name}</td>
+                <td class="tabular-nums">¥{p.priceYuan}</td>
+                <td>{p.cycleLabel}</td>
+                <td class="tabular-nums">{p.quotaGb !== null ? `${p.quotaGb} GB` : '暂未公布'}</td>
+                <td class="tabular-nums">{calcUnitCostPerGb(p.priceYuan, p.quotaGb).formatted}</td>
+                <td>{p.notes || p.lineFeature}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pr-sec">
+      <h2>四、计费周期以结算页为准（{mixed.length} 档）</h2>
+      <div class="table-scroll-wrap">
+        <table>
+          <thead><tr><th>品牌</th><th>套餐</th><th>页面标价</th><th>周期口径</th><th>包含流量</th><th>每 GB 成本</th><th>核查说明</th></tr></thead>
+          <tbody>
+            {mixed.map((p) => (
+              <tr>
+                <td><a href={`/brands/${p.brandId}/`}><strong>{p.brandName}</strong></a></td>
+                <td>{p.name}</td>
+                <td class="tabular-nums">¥{p.priceYuan}</td>
+                <td>{p.cycleLabel}</td>
+                <td class="tabular-nums">{p.quotaGb !== null ? `${p.quotaGb} GB` : '暂未公布'}</td>
+                <td class="tabular-nums">—（周期待结算页确认）</td>
+                <td>{p.notes || p.lineFeature}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-block: 28px 56px; }
+  .page-head { margin-bottom: 24px; }
+  .pr-sec { margin-bottom: 32px; }
+  .pr-sec h2 { font-size: 1.24rem; margin-bottom: 12px; }
+</style>

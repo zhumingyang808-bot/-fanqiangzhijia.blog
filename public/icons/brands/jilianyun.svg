@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="g-jilianyun" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#20B8AB"/>
+      <stop offset="100%" stop-color="#1678D2"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#g-jilianyun)"/>
+  <circle cx="37" cy="11" r="4" fill="rgba(255,255,255,0.28)"/>
+  <path d="M8 38c6-5 14-7 32-4" stroke="rgba(255,255,255,0.3)" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="24" y="30" text-anchor="middle" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700">极</text>
+</svg>

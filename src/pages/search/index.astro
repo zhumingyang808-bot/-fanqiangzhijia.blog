@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import { BRANDS } from '../../data/brands';
+import { TOOLS } from '../../data/tools';
+
+const quickBrands = BRANDS.map((b) => ({
+  id: b.id,
+  name: b.name,
+  tagline: b.tagline,
+  coupon: b.couponCode || '',
+  href: `/brands/${b.id}/`,
+}));
+---
+
+<BaseLayout
+  title="全站搜索｜翻墙之家"
+  description="使用 Pagefind 中文全文检索搜索翻墙之家收录的机场品牌、套餐参数、客户端指南、技术词典与排障文章。"
+  noindex={true}
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '全站搜索', url: '/search/' }]} />
+
+    <header class="page-head">
+      <h1>全站中文搜索</h1>
+      <p class="page-lead">支持搜索品牌名（如快狸、暮光加速）、客户端（Clash Verge Rev、Shadowrocket）、故障词与词典术语。</p>
+    </header>
+
+    <form id="search-form" class="search-bar" role="search">
+      <label for="pagefind-input" class="sr-only">输入搜索关键词</label>
+      <input id="pagefind-input" type="search" placeholder="输入关键词，例如：快狸、IEPL、403、20元..." autocomplete="off" />
+      <button type="submit" class="btn btn-primary">搜索</button>
+    </form>
+
+    <div id="search-status" class="search-status"></div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</BaseLayout>
+
+<script define:vars={{ quickBrands, TOOLS }}>
+  (() => {
+    const input = document.getElementById('pagefind-input');
+    const form = document.getElementById('search-form');
+    const statusEl = document.getElementById('search-status');
+    const resultsEl = document.getElementById('search-results');
+
+    let pagefindModule = null;
+
+    async function loadPagefind() {
+      if (pagefindModule) return pagefindModule;
+      try {
+        pagefindModule = await import('/pagefind/pagefind.js');
+        await pagefindModule.init();
+        return pagefindModule;
+      } catch {
+        return null;
+      }
+    }
+
+    async function runSearch(q) {
+      const query = q.trim();
+      if (!resultsEl || !statusEl) return;
+      if (!query) {
+        statusEl.textContent = '请输入关键词开始搜索。';
+        resultsEl.innerHTML = '';
+        return;
+      }
+
+      statusEl.textContent = `正在检索 “${query}” ...`;
+      const pf = await loadPagefind();
+
+      if (pf) {
+        const res = await pf.search(query);
+        const items = await Promise.all(res.results.slice(0, 20).map((r) => r.data()));
+        if (items.length === 0) {
+          statusEl.textContent = `未找到与 “${query}” 匹配的页面，建议尝试更短的关键词（如 快狸、IEPL、Clash）。`;
+          resultsEl.innerHTML = '';
+          return;
+        }
+        statusEl.textContent = `找到 ${res.results.length} 条相关结果（展示前 ${items.length} 条）：`;
+        resultsEl.innerHTML = items
+          .map(
+            (item) => `
+            <a href="${item.url}" class="sr-card">
+              <h2>${item.meta?.title || item.url}</h2>
+              <p>${item.excerpt || ''}</p>
+            </a>`
+          )
+          .join('');
+        return;
+      }
+
+      // 本地静态回退（开发模式未运行 pagefind 时）
+      const matched = [
+        ...quickBrands
+          .filter((b) => b.name.includes(query) || b.tagline.includes(query) || b.coupon.includes(query))
+          .map((b) => ({ url: b.href, title: `${b.name} 品牌档案`, excerpt: b.tagline })),
+        ...TOOLS.filter((t) => t.title.includes(query) || t.description.includes(query)).map((t) => ({
+          url: `/tools/${t.slug}/`,
+          title: t.title,
+          excerpt: t.description,
+        })),
+      ];
+      statusEl.textContent = matched.length ? `本地索引匹配 ${matched.length} 条结果：` : `未找到与 “${query}” 匹配的结果。`;
+      resultsEl.innerHTML = matched
+        .map((m) => `<a href="${m.url}" class="sr-card"><h2>${m.title}</h2><p>${m.excerpt}</p></a>`)
+        .join('');
+    }
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (input instanceof HTMLInputElement) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('q', input.value);
+        window.history.replaceState({}, '', url);
+        runSearch(input.value);
+      }
+    });
+
+    const initialQ = new URLSearchParams(window.location.search).get('q') || '';
+    if (input instanceof HTMLInputElement && initialQ) {
+      input.value = initialQ;
+      runSearch(initialQ);
+    }
+  })();
+</script>
+
+<style>
+  .page-wrap { padding-block: 28px 56px; max-width: 860px; }
+  .search-bar { display: flex; gap: 10px; margin-bottom: 16px; }
+  .search-bar input {
+    flex: 1; min-width: 0; min-height: 46px; padding: 10px 16px;
+    border-radius: var(--radius-pill); border: 1.5px solid var(--color-border-strong); background: #fff;
+  }
+  .search-status { font-size: 0.9rem; color: var(--color-ink-secondary); margin-bottom: 14px; }
+  .search-results { display: grid; gap: 12px; }
+  :global(.sr-card) {
+    display: block; padding: 16px 18px; border-radius: var(--radius-md);
+    background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-ink);
+  }
+  :global(.sr-card:hover) { border-color: var(--color-primary); }
+  :global(.sr-card h2) { margin: 0 0 6px; font-size: 1.08rem; color: var(--color-primary); }
+  :global(.sr-card p) { margin: 0; font-size: 0.9rem; color: var(--color-ink-muted); }
+</style>

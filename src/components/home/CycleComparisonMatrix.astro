@@ -1,0 +1,162 @@
+---
+import { PLANS } from '../../data/plans';
+import { getBrandById } from '../../data/brands';
+import { calcUnitCostPerGb } from '../../lib/pricing';
+
+const monthlyPlans = PLANS.filter((p) => p.cycle === 'monthly' && p.quotaGb !== null).slice(0, 8);
+const annualPlans = PLANS.filter((p) => p.cycle === 'annual' && p.annualTotalGb);
+const onetimePlans = PLANS.filter((p) => p.cycle === 'onetime' && p.quotaGb !== null);
+---
+
+<section id="sec-cycles" class="cycle-section container" aria-labelledby="heading-cycles">
+  <div class="section-head">
+    <div>
+      <span class="section-eyebrow">航班时刻与票价看板</span>
+      <h2 id="heading-cycles" class="section-title">套餐价格与周期横向比较</h2>
+      <p class="section-subtitle">
+        严格区分月付、年付、一次性三种计费周期，统一展示首付款、月均费用、流量额度与单 GB 成本。
+      </p>
+    </div>
+    <a href="/prices/" class="btn btn-outline">进入完整价格库</a>
+  </div>
+
+  <div class="cycle-board">
+    <div class="cycle-tabs" role="tablist" aria-label="计费周期切换">
+      <button type="button" role="tab" aria-selected="true" class="cycle-tab is-active" data-cycle-tab="monthly">月付套餐对比</button>
+      <button type="button" role="tab" aria-selected="false" class="cycle-tab" data-cycle-tab="annual">年付折算对比</button>
+      <button type="button" role="tab" aria-selected="false" class="cycle-tab" data-cycle-tab="onetime">一次性不限时</button>
+    </div>
+
+    <div class="cycle-panel" data-cycle-panel="monthly">
+      <div class="flight-table-wrap">
+        <table class="flight-table">
+          <thead>
+            <tr>
+              <th>品牌</th><th>套餐</th><th>首付款</th><th>月均费用</th><th>流量额度</th><th>单GB成本</th><th>优惠参考</th><th>详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            {monthlyPlans.map((p) => {
+              const u = calcUnitCostPerGb(p.priceYuan, p.quotaGb);
+              const brand = getBrandById(p.brandId);
+              const barPct = Math.min(Math.round(((p.quotaGb || 0) / 300) * 100), 100);
+              return (
+                <tr>
+                  <td><a href={`/brands/${p.brandId}/`} class="tbl-brand-link">{p.brandName}</a></td>
+                  <td>{p.name}</td>
+                  <td class="tabular-nums price-hot">¥{p.priceYuan}</td>
+                  <td class="tabular-nums">¥{p.priceYuan}/月</td>
+                  <td class="tabular-nums">
+                    <div class="quota-bar-cell">
+                      <span>{p.quotaGb} GB</span>
+                      <span class="qbar"><i style={`width:${barPct}%`}></i></span>
+                    </div>
+                  </td>
+                  <td class="tabular-nums">{u.formatted}</td>
+                  <td>{brand?.couponCode ? <code>{brand.couponCode}</code> : '暂无'}</td>
+                  <td><a href={`/brands/${p.brandId}/`}>查看</a></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cycle-panel" data-cycle-panel="annual" hidden>
+      <div class="flight-table-wrap">
+        <table class="flight-table">
+          <thead>
+            <tr>
+              <th>品牌</th><th>套餐</th><th>首付款</th><th>月均费用</th><th>流量额度</th><th>单GB成本</th><th>优惠参考</th><th>详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            {annualPlans.map((p) => {
+              const u = calcUnitCostPerGb(p.priceYuan, p.annualTotalGb);
+              const brand = getBrandById(p.brandId);
+              return (
+                <tr>
+                  <td><a href={`/brands/${p.brandId}/`} class="tbl-brand-link">{p.brandName}</a></td>
+                  <td>{p.name}</td>
+                  <td class="tabular-nums price-hot">¥{p.priceYuan}/年</td>
+                  <td class="tabular-nums">约 ¥{(p.priceYuan / 12).toFixed(2)}/月</td>
+                  <td class="tabular-nums">{p.quotaGb} GB/月（{p.annualTotalGb} GB）</td>
+                  <td class="tabular-nums">{u.formatted}</td>
+                  <td>{brand?.couponCode ? <code>{brand.couponCode}</code> : '暂无'}</td>
+                  <td><a href={`/brands/${p.brandId}/`}>查看</a></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cycle-panel" data-cycle-panel="onetime" hidden>
+      <div class="flight-table-wrap">
+        <table class="flight-table">
+          <thead>
+            <tr>
+              <th>品牌</th><th>套餐</th><th>首付款</th><th>月均费用</th><th>流量额度</th><th>单GB成本</th><th>优惠参考</th><th>详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            {onetimePlans.map((p) => {
+              const u = calcUnitCostPerGb(p.priceYuan, p.quotaGb);
+              const brand = getBrandById(p.brandId);
+              return (
+                <tr>
+                  <td><a href={`/brands/${p.brandId}/`} class="tbl-brand-link">{p.brandName}</a></td>
+                  <td>{p.name}</td>
+                  <td class="tabular-nums price-hot">¥{p.priceYuan}</td>
+                  <td class="tabular-nums">—（不按月计费）</td>
+                  <td class="tabular-nums">{p.quotaGb} GB 总流量</td>
+                  <td class="tabular-nums">{u.formatted}</td>
+                  <td>{brand?.couponCode ? <code>{brand.couponCode}</code> : '暂无'}</td>
+                  <td><a href={`/brands/${p.brandId}/`}>查看</a></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const tabs = document.querySelectorAll('[data-cycle-tab]');
+    const panels = document.querySelectorAll('[data-cycle-panel]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-cycle-tab');
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach((p) => { p.hidden = p.getAttribute('data-cycle-panel') !== key; });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .cycle-section { padding-block: 32px; }
+  .cycle-board { background: var(--color-surface); border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-card); }
+  .cycle-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .cycle-tab { min-height: 40px; padding: 8px 18px; border-radius: var(--radius-pill); border: 1px solid var(--color-border-strong); background: var(--color-cloud-white); color: var(--color-ink); font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+  .cycle-tab.is-active { background: var(--color-primary-text); border-color: var(--color-primary-text); color: #FFFFFF; }
+  .flight-table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--color-border); }
+  .flight-table { width: 100%; border-collapse: collapse; min-width: 720px; background: #FFFFFF; }
+  .flight-table thead th { background: #0E5AA6; color: #FFFFFF; font-weight: 700; font-size: 0.88rem; padding: 12px 14px; text-align: left; }
+  .flight-table tbody td { padding: 11px 14px; border-bottom: 1px solid var(--color-border); font-size: 0.92rem; }
+  .flight-table tbody tr:hover { background: #F5FAFF; }
+  .tbl-brand-link { font-weight: 700; color: var(--color-ink); }
+  .price-hot { font-weight: 800; color: #B84D0C; font-size: 1rem !important; }
+  .quota-bar-cell { display: flex; align-items: center; gap: 8px; }
+  .qbar { width: 52px; height: 6px; border-radius: 999px; background: #E3EFF7; overflow: hidden; display: inline-block; }
+  .qbar i { display: block; height: 100%; background: var(--color-teal); border-radius: 999px; }
+</style>

@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import ArticleListSection from '../../components/articles/ArticleListSection.astro';
+
+const list = (await getCollection('articles')).filter((a) => a.data.group === 'E');
+---
+
+<BaseLayout title="软件与客户端使用指南｜翻墙之家" description="覆盖 Windows、macOS、iPhone/iPad、Android 客户端选择、Clash Verge Rev、Mihomo、Shadowrocket、v2rayN 与 sing-box 教程。">
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '软件指南', url: '/clients/' }]} />
+    <header class="page-head">
+      <h1>客户端与设备使用指南</h1>
+      <p class="page-lead">明确区分图形界面、代理内核与服务商客户端，提供跨平台配置与兼容性知识。</p>
+    </header>
+    <ArticleListSection articles={list} />
+  </div>
+</BaseLayout>
+<style>.page-wrap{padding-block:28px 56px}.page-head{margin-bottom:24px}</style>

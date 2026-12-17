@@ -1,0 +1,157 @@
+---
+import { TOOLS } from '../../data/tools';
+import { getSkySrcSet } from '../../data/skyAssets';
+
+const faqs = [
+  {
+    q: '月付、年付与一次性不限时套餐应该怎么选？',
+    a: '首次使用或不确定长期需求时优先选择月付试水；每月稳定需要 50–70GB 且确定长期使用的用户可核对年付（如光年梯 89 元/年、暮光加速 109 元/年、快狸森狸 120 元/年）；仅作备用或低频使用可考虑一次性不限时流量包。',
+  },
+  {
+    q: '为什么不能用年付折算月价直接和月付套餐比？',
+    a: '年付需要一次性预付全年费用并承担长期服务连续性风险，且多数轻量年付每月只有 50–70GB；而月付虽然月均单价略高，但单次门槛低、可随时停续，两者属于不同风险与现金流周期。',
+  },
+  {
+    q: '节点倍率 2x、5x 对实际可用流量有什么影响？',
+    a: '当节点标注 2 倍倍率时，实际消耗 10GB 物理流量会在账户中扣除 20GB 套餐额度，相当于 120GB 名义流量在该节点下实际可用 60GB。',
+  },
+  {
+    q: '看到“流量暂未公布”的品牌该如何判断？',
+    a: '本站对暂未公布明确流量额度的套餐统一保留空白并标注长横线，不纳入每 GB 成本排序；建议下单前在对应品牌注册面板核对具体流量重置周期与限制条款。',
+  },
+];
+---
+
+<section id="sec-tools" class="tools-faq-section container" aria-labelledby="heading-tools">
+  <!-- 上半部分：完整高清航空工具观测台场景（左文右景，无大面积蒙层） -->
+  <div class="obs-banner">
+    <div class="obs-desktop-bg" aria-hidden="true">
+      <picture>
+        <source type="image/avif" srcset={getSkySrcSet('sky-tools', 'avif')} sizes="1240px" />
+        <source type="image/webp" srcset={getSkySrcSet('sky-tools', 'webp')} sizes="1240px" />
+        <img
+          src="/images/sky/sky-tools-1024.webp"
+          alt=""
+          width="1024"
+          height="576"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+      <div class="obs-left-wash"></div>
+    </div>
+
+    <div class="obs-content">
+      <span class="obs-eyebrow">航空工具观测台 · 8 款实用计算仪表</span>
+      <h2 id="heading-tools" class="obs-title">云端实用工具箱</h2>
+      <p class="obs-desc">
+        从套餐费用到流量需求，用简单的计算看清实际使用成本。
+      </p>
+
+      <!-- 移动端独立展示观测台主体插画（望远镜、指南针、蓝色工具箱与热气球） -->
+      <div class="obs-mobile-art">
+        <picture>
+          <source type="image/avif" srcset={getSkySrcSet('sky-tools', 'avif')} sizes="100vw" />
+          <source type="image/webp" srcset={getSkySrcSet('sky-tools', 'webp')} sizes="100vw" />
+          <img
+            src="/images/sky/sky-tools-768.webp"
+            alt="浮空岛航空工具观测台上的黄铜望远镜、指南针、蓝色工具箱与热气球"
+            width="768"
+            height="432"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </div>
+
+      <div class="obs-actions">
+        <a href="/tools/per-gb-cost/" class="btn btn-primary">套餐费用计算</a>
+        <a href="/tools/monthly-traffic-estimator/" class="btn btn-sunset">流量需求估算</a>
+        <a href="/tools/" class="btn btn-outline">查看全部8款工具</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 下半部分：8款工具目录 + 常见问题 -->
+  <div class="tf-grid">
+    <div class="tools-mini-grid">
+      {TOOLS.map((t) => (
+        <a href={`/tools/${t.slug}/`} class="tool-tile">
+          <span class="tool-badge">{t.badge}</span>
+          <h3>{t.title}</h3>
+          <p>{t.description}</p>
+        </a>
+      ))}
+    </div>
+
+    <div class="faq-box">
+      <h3 class="faq-box-title">选购常见疑问</h3>
+      <div class="faq-list">
+        {faqs.map((item, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+      <a href="/faq/" class="faq-more-link">查看全部常见问题 →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tools-faq-section { padding-block: 32px; }
+  .obs-banner {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 22px;
+    background: linear-gradient(135deg, #D9F1FF 0%, #BCE5FF 100%);
+  }
+  .obs-desktop-bg { position: absolute; inset: 0; z-index: 0; }
+  .obs-desktop-bg picture, .obs-desktop-bg img { width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+  .obs-left-wash {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(242, 250, 255, 0.92) 0%, rgba(242, 250, 255, 0.72) 34%, rgba(242, 250, 255, 0) 48%);
+  }
+  .obs-content { position: relative; z-index: 1; max-width: 520px; padding: 36px; }
+  .obs-eyebrow { display: inline-block; font-size: 0.82rem; font-weight: 700; color: var(--color-primary-text); margin-bottom: 6px; }
+  .obs-title { margin: 0 0 10px; font-size: clamp(1.5rem, 2.4vw, 2rem); color: var(--color-ink); }
+  .obs-desc { margin: 0 0 20px; font-size: 1rem; color: var(--color-ink-muted); line-height: 1.65; }
+  .obs-mobile-art { display: none; }
+  .obs-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .tf-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px; align-items: start; }
+  .tools-mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tool-tile { padding: 16px; border-radius: var(--radius-md); background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-ink); }
+  .tool-tile:hover { border-color: var(--color-primary-text); background: var(--color-primary-soft); }
+  .tool-badge { display: inline-block; font-size: 0.74rem; font-weight: 700; color: var(--color-primary-text); margin-bottom: 4px; }
+  .tool-tile h3 { margin: 0 0 6px; font-size: 0.98rem; }
+  .tool-tile p { margin: 0; font-size: 0.83rem; color: var(--color-ink-muted); line-height: 1.5; }
+  .faq-box { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 20px; }
+  .faq-box-title { margin: 0 0 12px; font-size: 1.08rem; }
+  .faq-list { display: grid; gap: 10px; margin-bottom: 14px; }
+  .faq-item { border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 10px 14px; background: var(--color-cloud-white); }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 0.94rem; color: var(--color-ink); }
+  .faq-item p { margin: 8px 0 0; font-size: 0.88rem; color: var(--color-ink-muted); line-height: 1.65; }
+  .faq-more-link { font-weight: 700; font-size: 0.9rem; color: var(--color-primary-text); }
+
+  @media (max-width: 900px) {
+    .obs-banner { min-height: auto; background: linear-gradient(180deg, #EBF7FF 0%, #FFFFFF 100%); }
+    .obs-desktop-bg { display: none; }
+    .obs-content { max-width: 100%; padding: 20px 18px; }
+    .obs-mobile-art {
+      display: block; height: 210px; margin: 0 -18px 16px; overflow: hidden;
+    }
+    .obs-mobile-art picture, .obs-mobile-art img {
+      width: 100%; height: 100%; object-fit: cover; object-position: 78% 55%;
+    }
+    .tf-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .tools-mini-grid { grid-template-columns: 1fr; }
+  }
+</style>

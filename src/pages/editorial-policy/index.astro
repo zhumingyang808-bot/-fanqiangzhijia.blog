@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+---
+
+<BaseLayout title="内容编辑规范｜翻墙之家" description="翻墙之家的内容撰写、事实核查与更新修订标准。">
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '内容编辑规范', url: '/editorial-policy/' }]} />
+    <article class="article-prose">
+      <h1>内容编辑规范</h1>
+      <ul>
+        <li><strong>事实优先</strong>：所有套餐金额、流量、优惠码及客户端机制均以核实资料与公开文档为依据，不虚构个人购买经历、测速截图或成立年份。</li>
+        <li><strong>假设案例明确标注</strong>：文中用于演示单价计算的场景案例均会明确说明为假设模型，不冒充真实消费账单。</li>
+        <li><strong>实质修订才更新日期</strong>：仅当价格、规则或技术指南发生实质性内容修订时更新页面日期。</li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>
+<style>.page-wrap{padding-block:28px 56px}</style>

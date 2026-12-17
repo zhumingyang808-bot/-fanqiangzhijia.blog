@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import { PLANS } from '../../data/plans';
+import { calcUnitCostPerGb } from '../../lib/pricing';
+
+const onetime = PLANS.filter((p) => p.cycle === 'onetime');
+---
+
+<BaseLayout
+  title="一次性不限时机场流量包汇总｜翻墙之家"
+  description="整理快狸狸王、灵猫、光速云、U1S1、极连云与大佬云等一次性流量包售价、总流量与每 GB 成本核算。"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '一次性不限时流量', url: '/one-time-plans/' }]} />
+
+    <header class="page-head">
+      <h1>一次性不限时流量套餐</h1>
+      <p class="page-lead">一次性流量包不按月自动重置，用完为止；总流量不得等同于月流量，单位成本按一次性总金额除以总流量计算。</p>
+    </header>
+
+    <div class="table-scroll-wrap">
+      <table>
+        <thead>
+          <tr><th>品牌</th><th>套餐名称</th><th>一次性价格</th><th>总流量</th><th>每 GB 成本</th><th>线路 / 说明</th></tr>
+        </thead>
+        <tbody>
+          {onetime.map((p) => (
+            <tr>
+              <td><a href={`/brands/${p.brandId}/`}><strong>{p.brandName}</strong></a></td>
+              <td>{p.name}</td>
+              <td class="tabular-nums">¥{p.priceYuan}</td>
+              <td class="tabular-nums">{p.quotaGb !== null ? `${p.quotaGb} GB` : '暂未公布'}</td>
+              <td class="tabular-nums">{calcUnitCostPerGb(p.priceYuan, p.quotaGb).formatted}</td>
+              <td>{p.notes || p.lineFeature}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-block: 28px 56px; }
+  .page-head { margin-bottom: 24px; }
+</style>

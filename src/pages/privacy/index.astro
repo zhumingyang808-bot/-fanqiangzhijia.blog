@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+---
+
+<BaseLayout title="隐私政策｜翻墙之家" description="翻墙之家的本地存储使用说明与用户隐私保护原则。">
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '隐私政策', url: '/privacy/' }]} />
+    <article class="article-prose">
+      <h1>隐私政策</h1>
+      <p>翻墙之家为纯静态信息与工具网站，不要求用户注册账号、不收集个人身份信息或订阅链接。</p>
+      <p>当你在本站使用“收藏品牌”或“加入比较”功能时，相关选择仅保存在你本地浏览器的 <code>localStorage</code> 中（键名 <code>fqzj_favs</code> 与 <code>fqzj_compare</code>），可随时通过浏览器清除。</p>
+    </article>
+  </div>
+</BaseLayout>
+<style>.page-wrap{padding-block:28px 56px}</style>

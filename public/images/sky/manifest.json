@@ -1,0 +1,55 @@
+{
+  "sky-home": {
+    "source": "sky-home.jpg",
+    "originalWidth": 1344,
+    "originalHeight": 756,
+    "widths": [
+      480,
+      768,
+      1024,
+      1344
+    ]
+  },
+  "sky-fox": {
+    "source": "sky-fox.jpg",
+    "originalWidth": 1344,
+    "originalHeight": 756,
+    "widths": [
+      480,
+      768,
+      1024,
+      1344
+    ]
+  },
+  "sky-library": {
+    "source": "sky-library.jpg",
+    "originalWidth": 1344,
+    "originalHeight": 756,
+    "widths": [
+      480,
+      768,
+      1024,
+      1344
+    ]
+  },
+  "sky-tools": {
+    "source": "sky-tools.png",
+    "originalWidth": 1024,
+    "originalHeight": 576,
+    "widths": [
+      480,
+      768,
+      1024
+    ]
+  },
+  "sky-footer": {
+    "source": "sky-footer.png",
+    "originalWidth": 1024,
+    "originalHeight": 409,
+    "widths": [
+      480,
+      768,
+      1024
+    ]
+  }
+}

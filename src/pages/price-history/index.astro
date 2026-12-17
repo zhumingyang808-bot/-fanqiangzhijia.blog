@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+
+const history = [
+  { date: '2026-12-17', brand: '快狸', change: '移除已下架的 15 元月狸条目，确认小狸 22元/150GB（kl888 折后参考 17.60元）、森狸 120元/年 66GB/月、狸王 99元/100GB 与 296元/300GB。' },
+  { date: '2026-12-17', brand: '暮光加速', change: '核定三档套餐基线：基础 20元/月 120GB、标准 40元/月 240GB、轻量年付 109元/年 70GB/月，标注 IPLC 线路与 1 倍倍率。' },
+  { date: '2026-12-17', brand: '大佬云', change: '核对 19.9 元入门月付与 268 元一次性专线独享方案，明确标注当前流量额度暂未公布，不参与单价排序。' },
+  { date: '2026-12-17', brand: '全站清单', change: '完成 30 家独立品牌建档与重复条目清理，统一核对全部优惠码与推广链接参数。' },
+];
+---
+
+<BaseLayout title="套餐价格变动记录｜翻墙之家" description="仅记录确实发生的机场套餐价格、流量额度与规则调整历史。">
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '价格变动记录', url: '/price-history/' }]} />
+    <header class="page-head">
+      <h1>价格变动记录</h1>
+      <p class="page-lead">仅记录已核实的实际价格与套餐结构调整，不自动批量刷新无实质变化的页面日期。</p>
+    </header>
+    <div class="table-scroll-wrap">
+      <table>
+        <thead><tr><th>核查日期</th><th>涉及对象</th><th>变动说明</th></tr></thead>
+        <tbody>
+          {history.map((h) => (
+            <tr>
+              <td class="tabular-nums">{h.date}</td>
+              <td><strong>{h.brand}</strong></td>
+              <td>{h.change}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>
+<style>.page-wrap{padding-block:28px 56px;max-width:920px}.page-head{margin-bottom:20px}</style>

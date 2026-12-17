@@ -1,0 +1,165 @@
+---
+import { getSkySrcSet } from '../../data/skyAssets';
+
+const terms = [
+  { slug: 'iepl', label: 'IEPL 国际以太网专线' },
+  { slug: 'iplc', label: 'IPLC 国际私用专线' },
+  { slug: 'bgp', label: 'BGP 边界网关协议' },
+  { slug: 'traffic-multiplier', label: '流量倍率' },
+  { slug: 'residential-ip', label: '住宅 IP' },
+  { slug: 'vless', label: 'VLESS 协议' },
+  { slug: 'hysteria2', label: 'Hysteria2 协议' },
+  { slug: 'tun-mode', label: 'TUN 虚拟网卡' },
+];
+
+const featuredKnowledge = [
+  { slug: 'iepl-vs-iplc-differences', title: 'IEPL 与 IPLC 线路有什么区别', tag: '线路原理' },
+  { slug: 'subscription-update-failed-causes', title: '订阅更新失败的常见原因与排查', tag: '故障排查' },
+  { slug: 'ai-tools-network-requirements', title: 'ChatGPT 等 AI 工具对网络环境的需求', tag: 'AI 场景' },
+];
+---
+
+<section id="sec-library" class="lib-section container" aria-labelledby="heading-library">
+  <div class="lib-shell">
+    <div class="lib-visual">
+      <picture>
+        <source type="image/avif" srcset={getSkySrcSet('sky-library', 'avif')} sizes="(max-width: 900px) 100vw, 560px" />
+        <source type="image/webp" srcset={getSkySrcSet('sky-library', 'webp')} sizes="(max-width: 900px) 100vw, 560px" />
+        <img
+          src="/images/sky/sky-library-1344.webp"
+          alt="云端木质图书馆、大面积落地窗、旅行地图与飞行的纸飞机"
+          width="1344"
+          height="756"
+          loading="eager"
+          decoding="sync"
+        />
+      </picture>
+    </div>
+
+    <div class="lib-content">
+      <span class="section-eyebrow">云端图书馆 · 术语与故障</span>
+      <h2 id="heading-library" class="section-title">云端图书馆与网络百科</h2>
+      <p class="lib-desc">
+        收录 24 个高频网络词典词条、8 篇网络技术百科、10 篇具体故障排查以及 AI 编程与远程办公场景指南，帮你真正看懂参数背后的网络原理。
+      </p>
+
+      <div class="lib-featured-list">
+        {featuredKnowledge.map((k) => (
+          <a href={`/articles/${k.slug}/`} class="lib-featured-item">
+            <span class="lib-f-tag">{k.tag}</span>
+            <span class="lib-f-title">{k.title}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="lib-terms">
+        {terms.map((t) => (
+          <a href={`/dictionary/${t.slug}/`} class="lib-term-chip">{t.label}</a>
+        ))}
+      </div>
+
+      <div class="lib-links">
+        <a href="/dictionary/" class="btn btn-primary">查阅 24 个词典</a>
+        <a href="/knowledge/" class="btn btn-outline">浏览知识文库</a>
+        <a href="/troubleshooting/" class="btn btn-outline">故障排查手册</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lib-section {
+    padding-block: 36px;
+  }
+  .lib-shell {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 28px;
+    align-items: center;
+    background: var(--color-cream);
+    border: 1.5px solid #EBDAC3;
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+  .lib-visual {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: #DCEEF8;
+  }
+  .lib-visual picture,
+  .lib-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .lib-desc {
+    margin: 0 0 14px;
+    color: var(--color-ink-muted);
+    line-height: 1.68;
+  }
+  .lib-featured-list {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .lib-featured-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: #FFFFFF;
+    border: 1px solid var(--color-border);
+    color: var(--color-ink);
+    font-size: 0.9rem;
+  }
+  .lib-featured-item:hover {
+    border-color: var(--color-primary-text);
+  }
+  .lib-f-tag {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--color-sky-light);
+    color: var(--color-primary-text);
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .lib-f-title {
+    flex: 1;
+    font-weight: 600;
+  }
+  .lib-terms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .lib-term-chip {
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: #FFFFFF;
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-ink);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  .lib-term-chip:hover {
+    background: var(--color-primary-text);
+    color: #FFFFFF;
+    border-color: var(--color-primary-text);
+  }
+  .lib-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  @media (max-width: 900px) {
+    .lib-shell {
+      grid-template-columns: 1fr;
+      padding: 18px;
+    }
+  }
+</style>

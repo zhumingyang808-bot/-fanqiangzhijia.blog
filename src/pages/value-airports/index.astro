@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import { PLANS } from '../../data/plans';
+import { calcUnitCostPerGb } from '../../lib/pricing';
+
+const rankedMonthly = PLANS.filter((p) => p.cycle === 'monthly' && p.quotaGb !== null)
+  .map((p) => ({
+    ...p,
+    unit: calcUnitCostPerGb(p.priceYuan, p.quotaGb),
+  }))
+  .filter((p) => p.unit.valid && p.unit.value !== null)
+  .sort((a, b) => (a.unit.value ?? 999) - (b.unit.value ?? 999));
+---
+
+<BaseLayout
+  title="高性价比机场排行（按月付每 GB 成本排序）｜翻墙之家"
+  description="仅基于已公布流量的月付套餐按每 GB 名义单价从低到高排列，不混入年付折算与未知流量方案。"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '高性价比排行', url: '/value-airports/' }]} />
+
+    <header class="page-head">
+      <h1>高性价比月付套餐排行（按每 GB 成本）</h1>
+      <p class="page-lead">本表仅统计已公布明确流量的月付方案，按官方原价 ÷ 月度流量排序。暂未公布流量的方案不参与排序。</p>
+    </header>
+
+    <div class="table-scroll-wrap">
+      <table>
+        <thead><tr><th>单价序</th><th>品牌</th><th>套餐名称</th><th>月付原价</th><th>月流量</th><th>每 GB 成本</th></tr></thead>
+        <tbody>
+          {rankedMonthly.map((p, idx) => (
+            <tr>
+              <td class="tabular-nums">#{idx + 1}</td>
+              <td><a href={`/brands/${p.brandId}/`}><strong>{p.brandName}</strong></a></td>
+              <td>{p.name}</td>
+              <td class="tabular-nums">¥{p.priceYuan}/月</td>
+              <td class="tabular-nums">{p.quotaGb} GB</td>
+              <td class="tabular-nums"><strong>{p.unit.formatted}</strong></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-block: 28px 56px; }
+  .page-head { margin-bottom: 24px; }
+</style>

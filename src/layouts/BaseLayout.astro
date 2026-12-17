@@ -1,0 +1,280 @@
+---
+import '../styles/global.css';
+import { SITE, isProdIndexable } from '../data/site';
+import { buildCanonical, buildOrganizationJsonLd, buildWebSiteJsonLd } from '../lib/seo';
+import Header from '../components/navigation/Header.astro';
+import Footer from '../components/navigation/Footer.astro';
+import MobileBottomNav from '../components/navigation/MobileBottomNav.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  preloadHero?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = SITE.ogImage,
+  ogType = 'website',
+  noindex = false,
+  jsonLd,
+  preloadHero = false,
+} = Astro.props;
+
+const prodIndexable = isProdIndexable();
+const shouldIndex = prodIndexable && !noindex;
+const robotsContent = shouldIndex
+  ? 'index, follow, max-image-preview:large, max-snippet:-1'
+  : prodIndexable
+  ? 'noindex, follow'
+  : 'noindex, nofollow';
+
+const canonicalUrl = buildCanonical(canonicalPath);
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE.domain}${ogImage}`;
+
+const baseSchemas = [buildOrganizationJsonLd(), buildWebSiteJsonLd()];
+const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const allSchemas = [...baseSchemas, ...extraSchemas];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
+    <meta name="theme-color" content="#1678D2" />
+
+    {preloadHero && (
+      <link
+        rel="preload"
+        as="image"
+        type="image/webp"
+        href="/images/sky/sky-home-1344.webp"
+        imagesrcset="/images/sky/sky-home-480.webp 480w, /images/sky/sky-home-768.webp 768w, /images/sky/sky-home-1024.webp 1024w, /images/sky/sky-home-1344.webp 1344w"
+        imagesizes="100vw"
+      />
+    )}
+
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <Header />
+    <main
+      id="main-content"
+      tabindex="-1"
+      data-pagefind-body={!noindex ? true : undefined}
+      data-pagefind-ignore={noindex ? 'all' : undefined}
+    >
+      <slot />
+    </main>
+    <Footer />
+    <MobileBottomNav />
+
+    <!-- 全局 Ctrl+K 搜索弹窗 -->
+    <div id="sky-search-modal" class="sky-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sky-search-modal-title">
+      <div class="sky-modal-backdrop" data-close-search></div>
+      <div class="sky-modal-panel">
+        <div class="sky-modal-head">
+          <h2 id="sky-search-modal-title">全站快速搜索</h2>
+          <button type="button" class="sky-modal-close" data-close-search aria-label="关闭搜索">✕</button>
+        </div>
+        <form action="/search/" method="get" class="sky-modal-form">
+          <label for="sky-modal-input" class="sr-only">搜索机场品牌、套餐、客户端或常见问题</label>
+          <input
+            id="sky-modal-input"
+            name="q"
+            type="search"
+            placeholder="搜索机场品牌、套餐、客户端或常见问题..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary">搜索</button>
+        </form>
+        <div class="sky-modal-tips">
+          <span>热门直达：</span>
+          <a href="/brands/kuaili/">快狸</a>
+          <a href="/ranking/">机场排行榜</a>
+          <a href="/prices/">套餐价格库</a>
+          <a href="/tools/per-gb-cost/">每GB成本计算</a>
+          <a href="/dictionary/iepl/">IEPL专线</a>
+          <a href="/clients/">客户端指南</a>
+        </div>
+      </div>
+    </div>
+
+    <script is:inline>
+      (() => {
+        const modal = document.getElementById('sky-search-modal');
+        const input = document.getElementById('sky-modal-input');
+        let lastFocus = null;
+
+        function openModal() {
+          if (!modal) return;
+          lastFocus = document.activeElement;
+          modal.hidden = false;
+          document.body.style.overflow = 'hidden';
+          setTimeout(() => input && input.focus(), 20);
+        }
+
+        function closeModal() {
+          if (!modal || modal.hidden) return;
+          modal.hidden = true;
+          document.body.style.overflow = '';
+          if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+        }
+
+        document.addEventListener('click', (e) => {
+          const target = e.target;
+          if (!(target instanceof Element)) return;
+          if (target.closest('[data-open-search]')) {
+            e.preventDefault();
+            openModal();
+          } else if (target.closest('[data-close-search]')) {
+            closeModal();
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (modal && !modal.hidden) closeModal();
+            else openModal();
+          } else if (e.key === 'Escape' && modal && !modal.hidden) {
+            closeModal();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 999;
+    background: var(--color-primary);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .skip-link:focus {
+    left: 12px;
+  }
+  .sky-modal {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 80px 16px 24px;
+  }
+  .sky-modal[hidden] {
+    display: none;
+  }
+  .sky-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 54, 76, 0.45);
+    backdrop-filter: blur(4px);
+  }
+  .sky-modal-panel {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-float);
+    padding: 20px;
+  }
+  .sky-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .sky-modal-head h2 {
+    margin: 0;
+    font-size: 1.08rem;
+  }
+  .sky-modal-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    background: var(--color-cloud-white);
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .sky-modal-form {
+    display: flex;
+    gap: 10px;
+  }
+  .sky-modal-form input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--color-border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--color-cloud-white);
+    color: var(--color-ink);
+  }
+  .sky-modal-tips {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-size: 0.86rem;
+    color: var(--color-ink-secondary);
+  }
+  .sky-modal-tips a {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--color-sky-light);
+    color: var(--color-ink);
+  }
+  .sky-modal-tips a:hover {
+    background: var(--color-primary);
+    color: #fff;
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到（404）｜翻墙之家"
+  description="抱歉，你访问的云端航线页面不存在或已迁移，可通过全站搜索或快捷入口返回。"
+  noindex={true}
+>
+  <section class="container err-box">
+    <span class="err-code tabular-nums">404</span>
+    <h1>这班云端航线暂未开通</h1>
+    <p>你访问的链接可能已调整或拼写有误，可以通过下方入口快速回到主航站楼。</p>
+    <div class="err-actions">
+      <a href="/" class="btn btn-primary">返回翻墙之家首页</a>
+      <a href="/ranking/" class="btn btn-outline">查看机场排行榜</a>
+      <a href="/search/" class="btn btn-outline">全站搜索</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .err-box {
+    padding-block: 72px 84px;
+    text-align: center;
+    max-width: 620px;
+  }
+  .err-code {
+    display: inline-block;
+    font-size: 3.4rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    background: var(--color-sky-light);
+    padding: 8px 26px;
+    border-radius: var(--radius-lg);
+    margin-bottom: 16px;
+  }
+  .err-box h1 {
+    margin: 0 0 10px;
+    font-size: 1.7rem;
+  }
+  .err-box p {
+    margin: 0 0 24px;
+    color: var(--color-ink-muted);
+  }
+  .err-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+</style>

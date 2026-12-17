@@ -1,0 +1,21 @@
+{
+  "name": "翻墙之家",
+  "short_name": "翻墙之家",
+  "description": "穿过云层，连接更大的世界。中文网络工具指南、机场推荐、品牌评测与套餐价格比较。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FCFF",
+  "theme_color": "#1678D2",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

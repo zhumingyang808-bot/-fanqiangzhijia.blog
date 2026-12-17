@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import { PLANS } from '../../data/plans';
+import { calcUnitCostPerGb } from '../../lib/pricing';
+
+const under20 = PLANS.filter((p) => p.cycle === 'monthly' && p.priceYuan <= 20);
+const from20to35 = PLANS.filter((p) => p.cycle === 'monthly' && p.priceYuan > 20 && p.priceYuan <= 35);
+---
+
+<BaseLayout
+  title="按预算选择机场套餐（20元以内与30元档）｜翻墙之家"
+  description="按原价月付预算划分 20 元以内入门档与 20–35 元进阶均衡档，避免优惠折后价混入原价筛选。"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '预算筛选', url: '/budget/' }]} />
+
+    <header class="page-head">
+      <h1>按预算筛选月付套餐</h1>
+      <p class="page-lead">严格按官方原价月付金额分组，不将年付月均折算价或优惠后价格混入原价预算门槛。</p>
+    </header>
+
+    <section id="under-20" class="b-sec">
+      <h2>20 元及以内入门档（{under20.length} 档）</h2>
+      <div class="table-scroll-wrap">
+        <table>
+          <thead><tr><th>品牌</th><th>套餐</th><th>原价月付</th><th>月度流量</th><th>每 GB 成本</th></tr></thead>
+          <tbody>
+            {under20.map((p) => (
+              <tr>
+                <td><a href={`/brands/${p.brandId}/`}><strong>{p.brandName}</strong></a></td>
+                <td>{p.name}</td>
+                <td class="tabular-nums">¥{p.priceYuan}/月</td>
+                <td class="tabular-nums">{p.quotaGb !== null ? `${p.quotaGb} GB` : '暂未公布'}</td>
+                <td class="tabular-nums">{calcUnitCostPerGb(p.priceYuan, p.quotaGb).formatted}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="around-30" class="b-sec">
+      <h2>21–35 元日常与进阶均衡档（{from20to35.length} 档）</h2>
+      <div class="table-scroll-wrap">
+        <table>
+          <thead><tr><th>品牌</th><th>套餐</th><th>原价月付</th><th>月度流量</th><th>每 GB 成本</th></tr></thead>
+          <tbody>
+            {from20to35.map((p) => (
+              <tr>
+                <td><a href={`/brands/${p.brandId}/`}><strong>{p.brandName}</strong></a></td>
+                <td>{p.name}</td>
+                <td class="tabular-nums">¥{p.priceYuan}/月</td>
+                <td class="tabular-nums">{p.quotaGb !== null ? `${p.quotaGb} GB` : '暂未公布'}</td>
+                <td class="tabular-nums">{calcUnitCostPerGb(p.priceYuan, p.quotaGb).formatted}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-block: 28px 56px; }
+  .page-head { margin-bottom: 24px; }
+  .b-sec { margin-bottom: 32px; scroll-margin-top: var(--scroll-offset); }
+  .b-sec h2 { font-size: 1.24rem; margin-bottom: 12px; }
+</style>

@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import { BRANDS } from '../../data/brands';
+
+const lineBrands = BRANDS.filter(
+  (b) => b.lineType.includes('IEPL') || b.lineType.includes('IPLC') || b.lineType.includes('专线')
+);
+---
+
+<BaseLayout
+  title="稳定机场选择与专线品牌梳理｜翻墙之家"
+  description="从 IEPL / IPLC 专线架构、节点倍率与协议支持角度梳理标注专线的机场品牌，并链接至延迟与晚高峰判断指南。"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '稳定机场指南', url: '/stable-airports/' }]} />
+
+    <header class="page-head">
+      <h1>稳定机场与专线架构参考</h1>
+      <p class="page-lead">网络稳定性受本地运营商、时段负载与专线架构共同影响。以下列出明确标注 IEPL / IPLC 或独立专线通道的收录品牌。</p>
+    </header>
+
+    <div class="st-grid">
+      {lineBrands.map((b) => (
+        <a href={`/brands/${b.id}/`} class="st-card">
+          <h2>{b.name}</h2>
+          <span class="st-line">{b.lineType}</span>
+          <p>{b.tagline}</p>
+        </a>
+      ))}
+    </div>
+
+    <div class="st-guide-box">
+      <h2>延伸阅读</h2>
+      <p>查看完整判断方法：<a href="/articles/stable-airport-selection-guide/">《稳定机场选择指南：延迟、丢包、晚高峰与网络质量判断》</a></p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-block: 28px 56px; }
+  .page-head { margin-bottom: 24px; }
+  .st-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .st-card { padding: 18px; border-radius: var(--radius-md); background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-ink); }
+  .st-card h2 { margin: 0 0 6px; font-size: 1.12rem; }
+  .st-line { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--color-sky-light); color: var(--color-primary); font-size: 0.78rem; font-weight: 700; margin-bottom: 8px; }
+  .st-card p { margin: 0; font-size: 0.88rem; color: var(--color-ink-secondary); }
+  .st-guide-box { padding: 18px; border-radius: var(--radius-md); background: var(--color-cream); border: 1px solid #ECD9C0; }
+  .st-guide-box h2 { margin: 0 0 6px; font-size: 1.05rem; }
+  .st-guide-box p { margin: 0; }
+  @media (max-width: 820px) { .st-grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,32 @@
+{
+  "name": "fanqiangzhijia-blog",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build && node scripts/run-pagefind.mjs dist",
+    "build:prod": "node scripts/build-prod.mjs",
+    "audit": "node scripts/audit-site.mjs",
+    "audit:content": "node scripts/audit-content.mjs",
+    "test:pricing": "tsx scripts/test-pricing.mjs",
+    "test:tools": "tsx scripts/test-tools.mjs",
+    "build:assets": "node scripts/build-assets.mjs",
+    "indexnow": "node scripts/submit-indexnow.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.0.0",
+    "@astrojs/rss": "^4.0.0",
+    "@astrojs/sitemap": "^3.2.0",
+    "astro": "^5.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "pagefind": "^1.3.0",
+    "playwright-core": "^1.50.0",
+    "sharp": "^0.33.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

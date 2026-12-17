@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+---
+
+<BaseLayout title="信息纠错说明｜翻墙之家" description="如发现品牌套餐价格、优惠码或客户端信息有误，请查看核实与纠错处理流程。">
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '信息纠错', url: '/corrections/' }]} />
+    <article class="article-prose">
+      <h1>信息纠错与核实说明</h1>
+      <p>机场套餐价格、流量配额、优惠码有效期及节点倍率可能随服务商运营策略随时调整。若你发现本站收录数据与当前官网结算页存在差异，请优先以服务商官网结算页面为准。</p>
+      <p>本站定期核对重点品牌套餐变动，并在 <a href="/price-history/">价格变动记录</a> 中同步记录已确认的调整。</p>
+    </article>
+  </div>
+</BaseLayout>
+<style>.page-wrap{padding-block:28px 56px}</style>

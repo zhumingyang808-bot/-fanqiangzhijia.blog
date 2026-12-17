@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+
+const articles = await getCollection('articles');
+const groupOrder = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'] as const;
+const groupLabels: Record<string, string> = {
+  A: 'A组 · 核心支柱指南',
+  B: 'B组 · 重点品牌深度评测',
+  C: 'C组 · 品牌横向比较',
+  D: 'D组 · 预算及套餐研究',
+  E: 'E组 · 软件与设备指南',
+  F: 'F组 · 网络技术百科',
+  G: 'G组 · 故障排查手册',
+  H: 'H组 · AI与影音场景',
+  I: 'I组 · 隐私与长期使用建议',
+};
+---
+
+<BaseLayout
+  title="全部原创文章目录（60篇）｜翻墙之家"
+  description="翻墙之家全部 60 篇原创深度指南、品牌评测、横向对比、客户端教程、技术百科与故障排查文章索引。"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '文章目录', url: '/articles/' }]} />
+
+    <header class="page-head">
+      <h1>原创文章总目录（共 {articles.length} 篇）</h1>
+      <p class="page-lead">按九大内容专题分组排列，涵盖选购指南、品牌深评、价格核算、跨平台客户端与故障排查。</p>
+    </header>
+
+    <div class="group-pills">
+      {groupOrder.map((g) => (
+        <a href={`#group-${g}`} class="gp-pill">{groupLabels[g]}</a>
+      ))}
+    </div>
+
+    {groupOrder.map((g) => {
+      const list = articles.filter((a) => a.data.group === g);
+      return (
+        <section id={`group-${g}`} class="art-group-sec">
+          <h2>{groupLabels[g]}（{list.length} 篇）</h2>
+          <div class="art-group-grid">
+            {list.map((a) => (
+              <a href={`/articles/${a.slug}/`} class="art-card">
+                <h3>{a.data.title}</h3>
+                <p>{a.data.description}</p>
+                <span class="art-card-meta tabular-nums">更新：{a.data.updatedAt}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-block: 28px 56px; }
+  .page-head { margin-bottom: 20px; }
+  .group-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .gp-pill { padding: 6px 12px; border-radius: 999px; background: var(--color-surface); border: 1px solid var(--color-border-strong); font-size: 0.84rem; font-weight: 600; color: var(--color-ink); }
+  .gp-pill:hover { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+  .art-group-sec { margin-bottom: 34px; scroll-margin-top: var(--scroll-offset); }
+  .art-group-sec h2 { margin: 0 0 14px; font-size: 1.24rem; padding-bottom: 8px; border-bottom: 2px solid var(--color-sky-light); }
+  .art-group-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .art-card { display: flex; flex-direction: column; padding: 16px 18px; border-radius: var(--radius-md); background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-ink); }
+  .art-card:hover { border-color: var(--color-primary); }
+  .art-card h3 { margin: 0 0 8px; font-size: 1.02rem; line-height: 1.4; }
+  .art-card p { margin: 0 0 10px; flex: 1; font-size: 0.87rem; color: var(--color-ink-secondary); line-height: 1.55; }
+  .art-card-meta { font-size: 0.78rem; color: var(--color-primary); font-weight: 600; }
+  @media (max-width: 720px) { .art-group-grid { grid-template-columns: 1fr; } }
+</style>

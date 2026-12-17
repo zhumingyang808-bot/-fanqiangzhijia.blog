@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import { SITE } from '../../data/site';
+
+const terms = await getCollection('dictionary');
+
+const termSetSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  name: '翻墙之家网络技术词典',
+  url: `${SITE.domain}/dictionary/`,
+  hasDefinedTerm: terms.map((t) => ({
+    '@type': 'DefinedTerm',
+    name: t.data.term,
+    url: `${SITE.domain}/dictionary/${t.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="网络词典（24个核心术语释义）｜翻墙之家"
+  description="系统解释 IEPL、IPLC、BGP、VLESS、Trojan、Hysteria2、TUN 模式、流量倍率与住宅 IP 等 24 个高频网络概念。"
+  jsonLd={termSetSchema}
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '网络词典', url: '/dictionary/' }]} />
+
+    <header class="page-head">
+      <h1>网络技术词典（{terms.length} 个词条）</h1>
+      <p class="page-lead">用通俗准确的中文解释线路架构、代理协议、网络指标与套餐规则术语。</p>
+    </header>
+
+    <div class="dict-grid">
+      {terms.map((t) => (
+        <a href={`/dictionary/${t.slug}/`} class="dict-card">
+          <span class="dc-cat">{t.data.category}</span>
+          <h2>{t.data.term}</h2>
+          <p class="dc-full">{t.data.fullName}</p>
+          <p class="dc-sum">{t.data.summary}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-block: 28px 56px; }
+  .page-head { margin-bottom: 24px; }
+  .dict-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .dict-card { display: flex; flex-direction: column; padding: 18px; border-radius: var(--radius-md); background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-ink); }
+  .dict-card:hover { border-color: var(--color-primary); transform: translateY(-1px); }
+  .dc-cat { align-self: flex-start; font-size: 0.74rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--color-sky-light); color: var(--color-primary); margin-bottom: 8px; }
+  .dict-card h2 { margin: 0 0 4px; font-size: 1.15rem; }
+  .dc-full { margin: 0 0 8px; font-size: 0.78rem; color: var(--color-ink-secondary); font-family: var(--font-mono); }
+  .dc-sum { margin: 0; font-size: 0.88rem; color: var(--color-ink-muted); line-height: 1.55; }
+  @media (max-width: 960px) { .dict-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .dict-grid { grid-template-columns: 1fr; } }
+</style>

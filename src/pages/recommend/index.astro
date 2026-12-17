@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import { BRANDS } from '../../data/brands';
+import { calcUnitCostPerGb } from '../../lib/pricing';
+
+const top6 = BRANDS.slice(0, 6);
+---
+
+<BaseLayout
+  title="2026–2027 机场推荐与选购指南｜翻墙之家"
+  description="按新手起步、20元以内月付、轻量年付、一次性不限时与专线需求梳理机场推荐路线，直达各品牌档案与深度评测。"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '机场推荐', url: '/recommend/' }]} />
+
+    <header class="page-head">
+      <h1>机场推荐与选购总指南</h1>
+      <p class="page-lead">
+        不同使用频率、预算周期和设备环境适合完全不同的机场套餐。建议先明确自己的月度流量与付款周期偏好，再对照下方推荐路线核实具体品牌。
+      </p>
+    </header>
+
+    <section class="rec-cards">
+      <a href="/cheap-airports/" class="rec-route">
+        <h2>20 元以内低门槛月付</h2>
+        <p>适合首次尝试或月流量在 100–150GB 以内的用户，代表方案包括光速云（17元/110GB）、极连云（18元/100GB）、光年梯（18元/110GB）与暮光加速（20元/120GB）。</p>
+      </a>
+      <a href="/stable-airports/" class="rec-route">
+        <h2>IEPL / IPLC 专线与多设备</h2>
+        <p>适合远程办公、AI 辅助编程与多终端同时在线，重点关注快狸（IEPL/IPLC、不限设备、小狸 22元/150GB）与暮光加速（IPLC 1倍倍率）。</p>
+      </a>
+      <a href="/annual-plans/" class="rec-route">
+        <h2>轻量年付省心方案</h2>
+        <p>适合每月仅需 50–70GB、不愿每月手动续费的长期轻量用户，对比光年梯 89 元/年、暮光加速 109 元/年与快狸森狸 120 元/年。</p>
+      </a>
+      <a href="/one-time-plans/" class="rec-route">
+        <h2>一次性不限时备用流量</h2>
+        <p>适合间歇性使用或作为备用节点，包括快狸狸王 100G（99元）、灵猫（100元/100GB）、光速云（147元/247GB）与极连云（399元/600GB）。</p>
+      </a>
+    </section>
+
+    <section class="rec-top6">
+      <h2>编辑推荐前六品牌速览</h2>
+      <div class="table-scroll-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>推荐位</th>
+              <th>品牌</th>
+              <th>核心定位</th>
+              <th>入门月付</th>
+              <th>每 GB 成本</th>
+              <th>优惠码</th>
+              <th>详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            {top6.map((b) => (
+              <tr>
+                <td class="tabular-nums">#{b.rank}</td>
+                <td><a href={`/brands/${b.id}/`}><strong>{b.name}</strong></a></td>
+                <td>{b.positioning}</td>
+                <td class="tabular-nums">{b.entryMonthlyPrice !== null ? `¥${b.entryMonthlyPrice}/月（${b.entryMonthlyQuotaGb ?? '—'}GB）` : '—'}</td>
+                <td class="tabular-nums">{calcUnitCostPerGb(b.entryMonthlyPrice, b.entryMonthlyQuotaGb).formatted}</td>
+                <td>{b.couponCode || '暂无'}</td>
+                <td><a href={`/articles/${b.reviewSlug}/`}>深度评测</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-block: 28px 56px; }
+  .page-head { margin-bottom: 24px; }
+  .rec-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .rec-route { padding: 20px; border-radius: var(--radius-md); background: var(--color-surface); border: 1.5px solid var(--color-border); color: var(--color-ink); }
+  .rec-route:hover { border-color: var(--color-primary); background: var(--color-primary-soft); }
+  .rec-route h2 { margin: 0 0 8px; font-size: 1.12rem; color: var(--color-primary); }
+  .rec-route p { margin: 0; font-size: 0.92rem; color: var(--color-ink-muted); line-height: 1.65; }
+  .rec-top6 h2 { margin: 0 0 14px; font-size: 1.25rem; }
+  @media (max-width: 720px) { .rec-cards { grid-template-columns: 1fr; } }
+</style>

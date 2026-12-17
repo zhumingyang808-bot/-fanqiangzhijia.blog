@@ -1,0 +1,93 @@
+---
+const pillars = [
+  {
+    slug: '2026-2027-airport-recommendation-guide',
+    title: '2026–2027机场推荐完整指南：如何比较价格、流量、线路与使用条件',
+    summary: '梳理月付/年付/一次性定价规则、流量倍率折算、IEPL/IPLC 专线差异与四类典型人群选型方法。',
+    category: '选购总纲',
+    minutes: 25,
+  },
+  {
+    slug: 'proxy-software-and-network-tools-guide',
+    title: '翻墙软件与网络工具选择指南：不同平台、客户端与服务类型的区别',
+    summary: '厘清前端图形界面、底层代理内核（Mihomo / sing-box / Xray）与服务商应用的关系。',
+    category: '软件选型',
+    minutes: 24,
+  },
+  {
+    slug: 'how-to-read-airport-rankings',
+    title: '梯子推荐与机场排行榜怎么看：预算、设备和长期费用的选择方法',
+    summary: '拆解榜单商业偏差与折算陷阱，建立跨年度总持有成本（TCO）与主备分离风控框架。',
+    category: '榜单阅读',
+    minutes: 24,
+  },
+  {
+    slug: 'stable-airport-selection-guide',
+    title: '稳定机场选择指南：延迟、丢包、晚高峰与网络质量判断',
+    summary: '解释延迟、抖动、丢包与晚高峰拥塞成因，提供可独立复核的本地网络排查顺序。',
+    category: '质量判断',
+    minutes: 24,
+  },
+  {
+    slug: 'cheap-and-value-airport-plans-study',
+    title: '便宜机场与高性价比套餐研究：从月付价格到实际使用成本',
+    summary: '对比 15–25 元月付、轻量年付与一次性包的真实利用率单价，避免隐性浪费。',
+    category: '成本研究',
+    minutes: 23,
+  },
+  {
+    slug: 'beginner-network-subscription-guide',
+    title: '新手网络订阅完整指南：套餐、客户端、流量与常见问题',
+    summary: '从挑选入门套餐、安全保管订阅链接到导入客户端与防偷跑设置的一站式起步手册。',
+    category: '新手起步',
+    minutes: 23,
+  },
+];
+---
+
+<section id="sec-guides" class="guides-section container" aria-labelledby="heading-guides">
+  <div class="section-head">
+    <div>
+      <span class="section-eyebrow">云端旅行杂志 · 六篇万字核心专题</span>
+      <h2 id="heading-guides" class="section-title">核心翻墙及机场选购指南</h2>
+      <p class="section-subtitle">
+        围绕独立搜索意图撰写的万字深度支柱指南，每篇均包含真实价格核算、对比维度与实操案例。
+      </p>
+    </div>
+    <a href="/guides/" class="btn btn-outline">全部核心指南</a>
+  </div>
+
+  <div class="mag-grid">
+    {pillars.map((g, idx) => (
+      <a href={`/articles/${g.slug}/`} class="mag-card">
+        <div class="mag-top">
+          <span class="mag-no tabular-nums">专题 0{idx + 1}</span>
+          <span class="mag-cat">{g.category}</span>
+          <span class="mag-time tabular-nums">约 {g.minutes} 分钟</span>
+        </div>
+        <h3>{g.title}</h3>
+        <p>{g.summary}</p>
+        <span class="mag-cta">阅读完整万字专题 →</span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  .guides-section { padding-block: 32px; }
+  .mag-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .mag-card {
+    display: flex; flex-direction: column; padding: 20px;
+    border-radius: var(--radius-md); background: var(--color-surface);
+    border: 1.5px solid var(--color-border); color: var(--color-ink);
+  }
+  .mag-card:hover { border-color: var(--color-primary-text); box-shadow: var(--shadow-sky); }
+  .mag-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .mag-no { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: #FFFFFF; background: var(--color-primary-text); padding: 2px 8px; border-radius: 6px; }
+  .mag-cat { font-size: 0.78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--color-sky-light); color: var(--color-primary-text); }
+  .mag-time { margin-left: auto; font-size: 0.78rem; color: var(--color-ink-muted); }
+  .mag-card h3 { margin: 0 0 8px; font-size: 1.08rem; line-height: 1.42; }
+  .mag-card p { margin: 0 0 12px; flex: 1; font-size: 0.9rem; color: var(--color-ink-muted); line-height: 1.6; }
+  .mag-cta { font-size: 0.86rem; font-weight: 700; color: #B84D0C; }
+  @media (max-width: 760px) { .mag-grid { grid-template-columns: 1fr; } }
+</style>

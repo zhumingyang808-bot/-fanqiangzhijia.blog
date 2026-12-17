@@ -1,0 +1,105 @@
+---
+const platforms = [
+  {
+    os: 'Windows',
+    clients: 'Clash Verge Rev / v2rayN / Hiddify',
+    href: '/articles/windows-proxy-clients-guide/',
+    desc: '区分系统代理与 TUN 虚拟网卡模式，解决浏览器能开但部分桌面应用走不通的问题。',
+    icon: 'win',
+  },
+  {
+    os: 'macOS',
+    clients: 'Clash Verge Rev / Stash / Mihomo Party',
+    href: '/articles/macos-proxy-clients-system-proxy/',
+    desc: '说明 macOS 系统网络代理、增强模式与 Apple Silicon 下的内核兼容细节。',
+    icon: 'mac',
+  },
+  {
+    os: 'iPhone & iPad',
+    clients: 'Shadowrocket / Stash / Karing',
+    href: '/articles/iphone-ipad-proxy-clients-guide/',
+    desc: '覆盖外区 App Store 获取方式、订阅定时更新与分流规则管理。',
+    icon: 'ios',
+  },
+  {
+    os: 'Android',
+    clients: 'v2rayNG / Clash Meta / Hiddify',
+    href: '/articles/android-proxy-clients-background/',
+    desc: '重点解决国产系统后台杀进程、省电策略导致的断流与通知栏保活设置。',
+    icon: 'android',
+  },
+];
+---
+
+<section id="sec-clients" class="clients-section container" aria-labelledby="heading-clients">
+  <div class="section-head">
+    <div>
+      <span class="section-eyebrow">跨平台登机口</span>
+      <h2 id="heading-clients" class="section-title">客户端与设备教程</h2>
+      <p class="section-subtitle">
+        清晰区分图形界面（GUI）、底层代理内核（Mihomo / sing-box / Xray）与服务商应用，按系统选择对应方案。
+      </p>
+    </div>
+    <a href="/clients/" class="btn btn-outline">查看全部软件指南</a>
+  </div>
+
+  <div class="clients-grid">
+    {platforms.map((p) => (
+      <a href={p.href} class="client-gate">
+        <div class="cg-top">
+          <span class="cg-icon" aria-hidden="true">
+            {p.icon === 'win' && (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M3 5.5L10.5 4.4V11.4H3V5.5ZM11.8 4.2L21 2.9V11.4H11.8V4.2ZM3 12.7H10.5V19.7L3 18.6V12.7ZM11.8 12.7H21V21.1L11.8 19.8V12.7Z" fill="currentColor"/>
+              </svg>
+            )}
+            {p.icon === 'mac' && (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            )}
+            {p.icon === 'ios' && (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="12" cy="18.2" r="1" fill="currentColor"/>
+              </svg>
+            )}
+            {p.icon === 'android' && (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M5 10.5A7 7 0 0 1 19 10.5V17a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6.5z" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M8.5 5.5L7 3.5M15.5 5.5L17 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            )}
+          </span>
+          <span class="client-os">{p.os}</span>
+        </div>
+        <h3>{p.clients}</h3>
+        <p>{p.desc}</p>
+        <span class="client-more">查看配置说明 →</span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  .clients-section { padding-block: 32px; }
+  .clients-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .client-gate {
+    display: flex; flex-direction: column; padding: 20px;
+    border-radius: var(--radius-md); background: var(--color-surface);
+    border: 1.5px solid var(--color-border); color: var(--color-ink);
+  }
+  .client-gate:hover { border-color: var(--color-teal); box-shadow: var(--shadow-sky); }
+  .cg-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .cg-icon {
+    width: 40px; height: 40px; border-radius: 10px; background: var(--color-sky-light);
+    color: var(--color-primary-text); display: inline-flex; align-items: center; justify-content: center;
+  }
+  .client-os { font-size: 0.92rem; font-weight: 800; color: var(--color-primary-text); }
+  .client-gate h3 { margin: 0 0 8px; font-size: 1rem; line-height: 1.4; }
+  .client-gate p { margin: 0 0 14px; flex: 1; font-size: 0.88rem; color: var(--color-ink-muted); line-height: 1.6; }
+  .client-more { font-size: 0.86rem; font-weight: 700; color: var(--color-teal-dark); }
+  @media (max-width: 980px) { .clients-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 540px) { .clients-grid { grid-template-columns: 1fr; } }
+</style>

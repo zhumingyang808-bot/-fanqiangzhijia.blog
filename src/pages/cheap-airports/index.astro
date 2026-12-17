@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import { PLANS } from '../../data/plans';
+import { calcUnitCostPerGb } from '../../lib/pricing';
+
+const cheapMonthly = PLANS.filter((p) => p.cycle === 'monthly' && p.priceYuan <= 20)
+  .sort((a, b) => a.priceYuan - b.priceYuan);
+---
+
+<BaseLayout
+  title="便宜机场推荐（20元以内低门槛月付清单）｜翻墙之家"
+  description="梳理月付 20 元以内低门槛机场套餐，按原价、流量额度与每 GB 成本客观呈现，附带低价套餐选购注意事项。"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '便宜机场', url: '/cheap-airports/' }]} />
+
+    <header class="page-head">
+      <h1>便宜机场与低门槛月付指南</h1>
+      <p class="page-lead">筛选原价月付 20 元及以内的方案，帮助预算有限的读者快速核对流量额度与真实单位成本。</p>
+    </header>
+
+    <div class="table-scroll-wrap">
+      <table>
+        <thead><tr><th>品牌</th><th>套餐</th><th>月付原价</th><th>月流量</th><th>每 GB 成本</th></tr></thead>
+        <tbody>
+          {cheapMonthly.map((p) => (
+            <tr>
+              <td><a href={`/brands/${p.brandId}/`}><strong>{p.brandName}</strong></a></td>
+              <td>{p.name}</td>
+              <td class="tabular-nums">¥{p.priceYuan}/月</td>
+              <td class="tabular-nums">{p.quotaGb !== null ? `${p.quotaGb} GB` : '暂未公布'}</td>
+              <td class="tabular-nums">{calcUnitCostPerGb(p.priceYuan, p.quotaGb).formatted}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-block: 28px 56px; }
+  .page-head { margin-bottom: 24px; }
+</style>

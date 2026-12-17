@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import { BRANDS } from '../../data/brands';
+
+const brandMap = BRANDS.map((b) => ({ id: b.id, name: b.name, tagline: b.tagline }));
+---
+
+<BaseLayout
+  title="我的收藏与本地偏好｜翻墙之家"
+  description="管理你在本地浏览器收藏的机场品牌、待比较列表与最近浏览记录，无需注册登录。"
+  noindex={true}
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '我的收藏', url: '/my/' }]} />
+
+    <header class="page-head">
+      <h1>我的收藏与对比清单</h1>
+      <p class="page-lead">所有收藏与比较状态仅保存在你的本地浏览器中，不上传服务器，也无需注册账号。</p>
+    </header>
+
+    <div class="my-grid">
+      <section class="my-card">
+        <h2>已收藏品牌</h2>
+        <div id="my-favs-list" class="my-list"></div>
+      </section>
+
+      <section class="my-card">
+        <h2>待比较品牌</h2>
+        <div id="my-cmp-list" class="my-list"></div>
+        <a href="/compare/" class="btn btn-primary" style="margin-top:12px;">前往并排比较</a>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<script define:vars={{ brandMap }}>
+  (() => {
+    const map = new Map(brandMap.map((b) => [b.id, b]));
+    function render() {
+      const favHost = document.getElementById('my-favs-list');
+      const cmpHost = document.getElementById('my-cmp-list');
+      const favs = JSON.parse(localStorage.getItem('fqzj_favs') || '[]');
+      const cmps = JSON.parse(localStorage.getItem('fqzj_compare') || '[]');
+
+      if (favHost) {
+        favHost.innerHTML = favs.length
+          ? favs.map((id) => map.get(id)).filter(Boolean).map((b) => `<a href="/brands/${b.id}/" class="my-item"><strong>${b.name}</strong><span>${b.tagline}</span></a>`).join('')
+          : '<p class="my-empty">暂无收藏品牌，可在排行榜或品牌档案页点击“收藏品牌”。</p>';
+      }
+      if (cmpHost) {
+        cmpHost.innerHTML = cmps.length
+          ? cmps.map((id) => map.get(id)).filter(Boolean).map((b) => `<a href="/brands/${b.id}/" class="my-item"><strong>${b.name}</strong><span>${b.tagline}</span></a>`).join('')
+          : '<p class="my-empty">暂无待比较品牌，可在排行榜点击“+ 加入比较”。</p>';
+      }
+    }
+    render();
+  })();
+</script>
+
+<style>
+  .page-wrap { padding-block: 28px 56px; }
+  .my-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .my-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 20px; }
+  .my-card h2 { margin: 0 0 12px; font-size: 1.15rem; }
+  .my-list { display: grid; gap: 10px; }
+  :global(.my-item) { display: flex; flex-direction: column; padding: 12px; border-radius: 10px; background: var(--color-cloud-white); border: 1px solid var(--color-border); color: var(--color-ink); }
+  :global(.my-item span) { font-size: 0.84rem; color: var(--color-ink-secondary); }
+  :global(.my-empty) { color: var(--color-ink-secondary); font-size: 0.92rem; }
+  @media (max-width: 720px) { .my-grid { grid-template-columns: 1fr; } }
+</style>

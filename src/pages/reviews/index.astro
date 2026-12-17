@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import ArticleListSection from '../../components/articles/ArticleListSection.astro';
+
+const list = (await getCollection('articles')).filter((a) => a.data.group === 'B');
+---
+
+<BaseLayout title="重点品牌深度评测｜翻墙之家" description="针对快狸、极连云、光年梯、大佬云、光速云与暮光加速的套餐结构、每 GB 成本与核查边界深度评测。">
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '品牌评测', url: '/reviews/' }]} />
+    <header class="page-head">
+      <h1>重点品牌深度评测</h1>
+      <p class="page-lead">逐家拆解前六推荐品牌的计费周期、优惠码适用范围与公开资料核查要点。</p>
+    </header>
+    <ArticleListSection articles={list} />
+  </div>
+</BaseLayout>
+<style>.page-wrap{padding-block:28px 56px}.page-head{margin-bottom:24px}</style>

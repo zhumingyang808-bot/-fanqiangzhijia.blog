@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import { BRANDS } from '../../data/brands';
+import { calcUnitCostPerGb } from '../../lib/pricing';
+
+const serialized = BRANDS.map((b) => ({
+  id: b.id,
+  name: b.name,
+  rank: b.rank,
+  lineType: b.lineType,
+  couponCode: b.couponCode || '暂无',
+  entryMonthly: b.entryMonthlyPrice !== null ? `¥${b.entryMonthlyPrice}/月` : '—',
+  entryMonthlyQuota: b.entryMonthlyQuotaGb !== null ? `${b.entryMonthlyQuotaGb} GB` : '暂未公布',
+  monthlyUnit: calcUnitCostPerGb(b.entryMonthlyPrice, b.entryMonthlyQuotaGb).formatted,
+  entryAnnual: b.entryAnnualPrice !== null ? `¥${b.entryAnnualPrice}/年` : '—',
+  entryOnetime: b.entryOnetimePrice !== null ? `¥${b.entryOnetimePrice}` : '—',
+  entryOnetimeQuota: b.entryOnetimeQuotaGb !== null ? `${b.entryOnetimeQuotaGb} GB` : '—',
+  affiliateUrl: b.affiliateUrl,
+}));
+---
+
+<BaseLayout
+  title="多品牌参数并排比较器｜翻墙之家"
+  description="选择 2 至 4 家收录机场品牌，并排比较月付入门、年付、一次性流量、每 GB 成本及优惠码。"
+  noindex={true}
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '品牌比较器', url: '/compare/' }]} />
+
+    <header class="page-head">
+      <h1>2–4 家品牌自由比较</h1>
+      <p class="page-lead">从下方勾选或下拉添加最多 4 家品牌，即时生成并排对照表。</p>
+    </header>
+
+    <div class="cmp-picker">
+      <label for="cmp-add-select">快速添加品牌：</label>
+      <select id="cmp-add-select">
+        <option value="">-- 请选择品牌 --</option>
+        {BRANDS.map((b) => <option value={b.id}>#{b.rank} {b.name}</option>)}
+      </select>
+      <button type="button" id="cmp-reset" class="btn btn-outline">恢复默认前四家</button>
+    </div>
+
+    <div id="cmp-table-host" class="table-scroll-wrap"></div>
+  </div>
+</BaseLayout>
+
+<script define:vars={{ serialized }}>
+  (() => {
+    const map = new Map(serialized.map((b) => [b.id, b]));
+    const host = document.getElementById('cmp-table-host');
+    const select = document.getElementById('cmp-add-select');
+    const resetBtn = document.getElementById('cmp-reset');
+
+    function getSelected() {
+      try {
+        const stored = JSON.parse(localStorage.getItem('fqzj_compare') || '[]');
+        if (Array.isArray(stored) && stored.length > 0) return stored.filter((id) => map.has(id)).slice(0, 4);
+      } catch {}
+      return ['kuaili', 'jilianyun', 'guangnianti', 'muguang'];
+    }
+
+    function saveSelected(list) {
+      localStorage.setItem('fqzj_compare', JSON.stringify(list));
+      window.dispatchEvent(new Event('fqzj-storage-updated'));
+    }
+
+    function render() {
+      const ids = getSelected();
+      const items = ids.map((id) => map.get(id)).filter(Boolean);
+      if (!host) return;
+      if (items.length === 0) {
+        host.innerHTML = '<p style="padding:20px;">暂未选择任何品牌，请从上方下拉框添加。</p>';
+        return;
+      }
+
+      const rows = [
+        { label: '推荐序列', render: (b) => `#${b.rank}` },
+        { label: '入门月付', render: (b) => b.entryMonthly },
+        { label: '月付流量', render: (b) => b.entryMonthlyQuota },
+        { label: '月付每GB成本', render: (b) => b.monthlyUnit },
+        { label: '入门年付', render: (b) => b.entryAnnual },
+        { label: '一次性套餐', render: (b) => `${b.entryOnetime} / ${b.entryOnetimeQuota}` },
+        { label: '线路标注', render: (b) => b.lineType },
+        { label: '优惠码', render: (b) => b.couponCode },
+      ];
+
+      let html = '<table><thead><tr><th>比较维度</th>';
+      for (const b of items) {
+        html += `<th><a href="/brands/${b.id}/">${b.name}</a> <button type="button" data-remove-cmp="${b.id}" aria-label="移除${b.name}" style="margin-left:6px;border:none;background:none;cursor:pointer;color:#D96318;">✕</button></th>`;
+      }
+      html += '</tr></thead><tbody>';
+      for (const r of rows) {
+        html += `<tr><td><strong>${r.label}</strong></td>`;
+        for (const b of items) {
+          html += `<td class="tabular-nums">${r.render(b)}</td>`;
+        }
+        html += '</tr>';
+      }
+      html += '<tr><td><strong>直达入口</strong></td>';
+      for (const b of items) {
+        html += `<td><a href="${b.affiliateUrl}" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-primary" style="min-height:34px;padding:4px 12px;font-size:0.82rem;">官网</a></td>`;
+      }
+      html += '</tr></tbody></table>';
+      host.innerHTML = html;
+    }
+
+    select?.addEventListener('change', () => {
+      const id = select.value;
+      if (!id) return;
+      const list = getSelected();
+      if (!list.includes(id)) {
+        if (list.length >= 4) list.shift();
+        list.push(id);
+        saveSelected(list);
+        render();
+      }
+      select.value = '';
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      saveSelected(['kuaili', 'jilianyun', 'guangnianti', 'muguang']);
+      render();
+    });
+
+    host?.addEventListener('click', (e) => {
+      const btn = e.target instanceof Element ? e.target.closest('[data-remove-cmp]') : null;
+      if (!btn) return;
+      const id = btn.getAttribute('data-remove-cmp');
+      const list = getSelected().filter((x) => x !== id);
+      saveSelected(list);
+      render();
+    });
+
+    render();
+  })();
+</script>
+
+<style>
+  .page-wrap { padding-block: 28px 56px; }
+  .page-head { margin-bottom: 20px; }
+  .cmp-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .cmp-picker select { min-height: 42px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--color-border-strong); background: #fff; }
+</style>

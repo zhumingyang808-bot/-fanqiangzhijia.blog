@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import { COUPONS } from '../../data/coupons';
+import { getBrandById } from '../../data/brands';
+---
+
+<BaseLayout
+  title="机场优惠码与折扣汇总（2026–2027）｜翻墙之家"
+  description="汇总快狸 kl888、极连云 jly888、光年梯 gnt80、星岛梦 nmw888 等 15 家品牌可用优惠码与适用范围说明。"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '优惠码汇总', url: '/coupons/' }]} />
+
+    <header class="page-head">
+      <h1>机场优惠码汇总</h1>
+      <p class="page-lead">保留原始优惠码大小写与适用条件说明。部分品牌在正文与汇总间存在大小写或新增条目差异，实际抵扣请以结算页为准。</p>
+    </header>
+
+    <div class="table-scroll-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>优惠码</th>
+            <th>折扣说明</th>
+            <th>适用范围</th>
+            <th>核查状态</th>
+            <th>官网入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {COUPONS.map((c) => {
+            const brand = getBrandById(c.brandId);
+            return (
+              <tr>
+                <td><a href={`/brands/${c.brandId}/`}><strong>{c.brandName}</strong></a></td>
+                <td>
+                  <code>{c.code}</code>
+                  {c.altCaseCode && <small>（或 {c.altCaseCode}）</small>}
+                </td>
+                <td>{c.discountNote}</td>
+                <td>{c.applicableScope}</td>
+                <td>{c.status}</td>
+                <td>
+                  {brand && (
+                    <a href={brand.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer">前往使用 →</a>
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-block: 28px 56px; }
+  .page-head { margin-bottom: 24px; }
+</style>

@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import ArticleListSection from '../../components/articles/ArticleListSection.astro';
+
+const list = (await getCollection('articles')).filter((a) => a.data.group === 'C' || a.data.group === 'D');
+---
+
+<BaseLayout title="品牌横向比较与预算研究｜翻墙之家" description="热门品牌月付、年付、一次性流量包双边对比与 20元/30元预算研究专题。">
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '横向比较', url: '/comparisons/' }]} />
+    <header class="page-head">
+      <h1>品牌横向比较与预算研究</h1>
+      <p class="page-lead">结合不同消费预算与实际月度消耗场景，横向核算真实每 GB 成本与周期差异。</p>
+    </header>
+    <ArticleListSection articles={list} />
+  </div>
+</BaseLayout>
+<style>.page-wrap{padding-block:28px 56px}.page-head{margin-bottom:24px}</style>

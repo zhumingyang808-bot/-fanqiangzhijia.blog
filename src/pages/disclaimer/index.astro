@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+---
+
+<BaseLayout title="免责声明｜翻墙之家" description="关于第三方网络服务稳定性、价格变动与合规使用的免责声明。">
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '免责声明', url: '/disclaimer/' }]} />
+    <article class="article-prose">
+      <h1>免责声明</h1>
+      <p>网络服务质量受用户本地宽带、运营商路由、高峰时段负载及第三方服务商自身调整影响，本站不承诺任何第三方服务在特定地区或时间段的绝对可用性、峰值速度或永久存续。请遵守所在地区适用法律法规，合理合规使用网络工具。</p>
+    </article>
+  </div>
+</BaseLayout>
+<style>.page-wrap{padding-block:28px 56px}</style>

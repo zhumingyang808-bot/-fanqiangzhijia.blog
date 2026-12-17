@@ -1,0 +1,356 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import { BRANDS } from '../../data/brands';
+import { calcUnitCostPerGb } from '../../lib/pricing';
+import { SITE } from '../../data/site';
+
+const itemListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '翻墙之家 2026–2027 机场推荐排行榜',
+  itemListOrder: 'https://schema.org/ItemListOrderAscending',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: b.name,
+    url: `${SITE.domain}/brands/${b.id}/`,
+  })),
+};
+
+// 为每家品牌准备月付、年付、一次性代表数据供客户端筛选与周期切换
+const rankingRows = BRANDS.map((b) => {
+  const mUnit = calcUnitCostPerGb(b.entryMonthlyPrice, b.entryMonthlyQuotaGb);
+  const aTotal = b.entryAnnualMonthlyQuotaGb ? b.entryAnnualMonthlyQuotaGb * 12 : null;
+  const aUnit = calcUnitCostPerGb(b.entryAnnualPrice, aTotal);
+  const oUnit = calcUnitCostPerGb(b.entryOnetimePrice, b.entryOnetimeQuotaGb);
+  return {
+    ...b,
+    mUnitStr: mUnit.formatted,
+    mUnitVal: mUnit.value,
+    aUnitStr: aUnit.formatted,
+    aTotal,
+    oUnitStr: oUnit.formatted,
+    hasDedicatedLine: b.lineType.includes('IEPL') || b.lineType.includes('IPLC') || b.lineType.includes('专线'),
+    hasCoupon: Boolean(b.couponCode),
+  };
+});
+---
+
+<BaseLayout
+  title="2026–2027 机场排行榜｜按周期、预算与单位成本筛选｜翻墙之家"
+  description="航空登机牌风格机场排行榜，支持月付、年付、一次性计费周期切换及预算、流量、专线与优惠筛选。"
+  jsonLd={itemListJsonLd}
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '机场排行榜', url: '/ranking/' }]} />
+
+    <header class="page-head">
+      <span class="page-eyebrow">航班信息看板 · 30 家完整榜单</span>
+      <h1>机场排行榜（2026–2027）</h1>
+      <p class="page-lead">
+        前六名按编辑推荐顺序固定展示，其余品牌按收录清单顺序排列。单位流量成本按真实周期分别核算，未知流量标注长横线且不参与单价排序；本站不使用虚构测速评分或在线率。
+      </p>
+    </header>
+
+    <div class="rank-controls" role="region" aria-label="排行榜筛选与周期切换">
+      <div class="rc-cycles" role="tablist" aria-label="计费周期">
+        <button type="button" role="tab" aria-selected="true" class="rc-tab is-active" data-rank-cycle="monthly">月付方案</button>
+        <button type="button" role="tab" aria-selected="false" class="rc-tab" data-rank-cycle="annual">年付方案</button>
+        <button type="button" role="tab" aria-selected="false" class="rc-tab" data-rank-cycle="onetime">一次性不限时</button>
+      </div>
+
+      <div class="rc-filters">
+        <label class="rc-filter-item">
+          <span>预算上限</span>
+          <select id="filter-budget">
+            <option value="all">全部预算</option>
+            <option value="20">20 元以内</option>
+            <option value="25">25 元以内</option>
+            <option value="150">150 元以内（含年/次）</option>
+          </select>
+        </label>
+        <label class="rc-filter-item">
+          <span>最低流量</span>
+          <select id="filter-quota">
+            <option value="0">不限</option>
+            <option value="100">100 GB 及以上</option>
+            <option value="150">150 GB 及以上</option>
+            <option value="200">200 GB 及以上</option>
+          </select>
+        </label>
+        <label class="rc-check">
+          <input type="checkbox" id="filter-line" />
+          <span>仅看标注专线/优化</span>
+        </label>
+        <label class="rc-check">
+          <input type="checkbox" id="filter-coupon" />
+          <span>仅看有优惠码</span>
+        </label>
+        <button type="button" id="filter-reset" class="rc-reset-btn">重置筛选</button>
+      </div>
+    </div>
+
+    <div id="rank-list" class="rank-board-list">
+      {rankingRows.map((b) => (
+        <article
+          class:list={['rk-card', `rk-tier-${b.badgeType}`]}
+          data-rank={b.rank}
+          data-monthly-price={b.entryMonthlyPrice ?? ''}
+          data-monthly-quota={b.entryMonthlyQuotaGb ?? ''}
+          data-annual-price={b.entryAnnualPrice ?? ''}
+          data-annual-quota={b.entryAnnualMonthlyQuotaGb ?? ''}
+          data-onetime-price={b.entryOnetimePrice ?? ''}
+          data-onetime-quota={b.entryOnetimeQuotaGb ?? ''}
+          data-line={b.hasDedicatedLine ? '1' : '0'}
+          data-coupon={b.hasCoupon ? '1' : '0'}
+        >
+          <div class="rk-stub">
+            <span class="rk-no tabular-nums">#{String(b.rank).padStart(2, '0')}</span>
+            <img src={`/icons/brands/${b.id}.svg`} alt={`${b.name}图标`} width="40" height="40" loading="lazy" />
+            {b.rank === 1 && <span class="rk-stamp rk-stamp-1">首推推荐</span>}
+            {b.rank === 2 && <span class="rk-stamp rk-stamp-2">次席航线</span>}
+            {b.rank === 3 && <span class="rk-stamp rk-stamp-3">轻量优选</span>}
+          </div>
+
+          <div class="rk-body">
+            <div class="rk-head">
+              <h2><a href={`/brands/${b.id}/`}>{b.name}</a></h2>
+              <span class="rk-pos">{b.positioning}</span>
+            </div>
+            <p class="rk-tag">{b.tagline}</p>
+
+            <div class="rk-specs" data-cycle-view="monthly">
+              <div><span>入门价格</span><strong class="tabular-nums">{b.entryMonthlyPrice !== null ? `¥${b.entryMonthlyPrice}/月` : '暂无月付数据'}</strong></div>
+              <div><span>流量额度</span><strong class="tabular-nums">{b.entryMonthlyQuotaGb !== null ? `${b.entryMonthlyQuotaGb} GB` : '暂未公布'}</strong></div>
+              <div><span>每 GB 成本</span><strong class="tabular-nums">{b.mUnitStr}</strong></div>
+              <div><span>线路标注</span><strong>{b.lineType}</strong></div>
+            </div>
+
+            <div class="rk-specs" data-cycle-view="annual" hidden>
+              <div><span>年付售价</span><strong class="tabular-nums">{b.entryAnnualPrice !== null ? `¥${b.entryAnnualPrice}/年` : '无对应年付数据'}</strong></div>
+              <div><span>月均/年总</span><strong class="tabular-nums">{b.entryAnnualMonthlyQuotaGb !== null ? `${b.entryAnnualMonthlyQuotaGb} GB/月（${b.aTotal}GB）` : '—'}</strong></div>
+              <div><span>每 GB 成本</span><strong class="tabular-nums">{b.aUnitStr}</strong></div>
+              <div><span>月均折算</span><strong class="tabular-nums">{b.entryAnnualPrice !== null ? `约 ¥${(b.entryAnnualPrice / 12).toFixed(2)}/月` : '—'}</strong></div>
+            </div>
+
+            <div class="rk-specs" data-cycle-view="onetime" hidden>
+              <div><span>一次性价格</span><strong class="tabular-nums">{b.entryOnetimePrice !== null ? `¥${b.entryOnetimePrice}` : '无对应一次性包'}</strong></div>
+              <div><span>总流量</span><strong class="tabular-nums">{b.entryOnetimeQuotaGb !== null ? `${b.entryOnetimeQuotaGb} GB（不按月重置）` : '暂未公布'}</strong></div>
+              <div><span>每 GB 成本</span><strong class="tabular-nums">{b.oUnitStr}</strong></div>
+              <div><span>线路标注</span><strong>{b.lineType}</strong></div>
+            </div>
+          </div>
+
+          <div class="rk-gate">
+            <div class="rk-coupon">
+              {b.couponCode ? (
+                <button type="button" class="rk-copy" data-copy-code={b.couponCode}>优惠码：{b.couponCode}</button>
+              ) : (
+                <span class="rk-nocoupon">暂无优惠码</span>
+              )}
+            </div>
+            <div class="rk-btns">
+              <a href={`/brands/${b.id}/`} class="btn btn-outline rk-btn">档案</a>
+              {b.reviewSlug && <a href={`/articles/${b.reviewSlug}/`} class="btn btn-outline rk-btn">评测</a>}
+              <a href={b.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer" class="btn btn-primary rk-btn">官网</a>
+            </div>
+            <button type="button" class="rk-cmp" data-compare-id={b.id}>+ 加入比较</button>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div id="rank-empty" class="rank-empty" hidden>
+      <p>当前筛选条件下暂无匹配品牌，可适当放宽预算或流量限制。</p>
+      <button type="button" id="empty-reset" class="btn btn-primary">重置全部筛选条件</button>
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    let activeCycle = 'monthly';
+    const tabs = document.querySelectorAll('[data-rank-cycle]');
+    const cards = Array.from(document.querySelectorAll('.rk-card'));
+    const budgetEl = document.getElementById('filter-budget');
+    const quotaEl = document.getElementById('filter-quota');
+    const lineEl = document.getElementById('filter-line');
+    const couponEl = document.getElementById('filter-coupon');
+    const emptyEl = document.getElementById('rank-empty');
+    const resetBtns = [document.getElementById('filter-reset'), document.getElementById('empty-reset')];
+
+    function applyFilter() {
+      const maxBudget = budgetEl?.value === 'all' ? Infinity : Number(budgetEl?.value || Infinity);
+      const minQuota = Number(quotaEl?.value || 0);
+      const onlyLine = Boolean(lineEl?.checked);
+      const onlyCoupon = Boolean(couponEl?.checked);
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        card.querySelectorAll('[data-cycle-view]').forEach((v) => {
+          v.hidden = v.getAttribute('data-cycle-view') !== activeCycle;
+        });
+
+        const priceAttr = card.getAttribute(`data-${activeCycle}-price`);
+        const quotaAttr = card.getAttribute(`data-${activeCycle}-quota`);
+        const price = priceAttr ? Number(priceAttr) : null;
+        const quota = quotaAttr ? Number(quotaAttr) : null;
+
+        let ok = true;
+        if (activeCycle !== 'monthly' && price === null) ok = false;
+        if (maxBudget !== Infinity && (price === null || price > maxBudget)) ok = false;
+        if (minQuota > 0 && (quota === null || quota < minQuota)) ok = false;
+        if (onlyLine && card.getAttribute('data-line') !== '1') ok = false;
+        if (onlyCoupon && card.getAttribute('data-coupon') !== '1') ok = false;
+
+        card.hidden = !ok;
+        if (ok) visibleCount++;
+      });
+
+      if (emptyEl) emptyEl.hidden = visibleCount > 0;
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeCycle = tab.getAttribute('data-rank-cycle') || 'monthly';
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        applyFilter();
+      });
+    });
+
+    [budgetEl, quotaEl, lineEl, couponEl].forEach((el) => el?.addEventListener('change', applyFilter));
+
+    resetBtns.forEach((btn) =>
+      btn?.addEventListener('click', () => {
+        if (budgetEl) budgetEl.value = 'all';
+        if (quotaEl) quotaEl.value = '0';
+        if (lineEl) lineEl.checked = false;
+        if (couponEl) couponEl.checked = false;
+        applyFilter();
+      })
+    );
+
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const copyBtn = target.closest('[data-copy-code]');
+      if (copyBtn) {
+        const code = copyBtn.getAttribute('data-copy-code');
+        if (code && navigator.clipboard) {
+          navigator.clipboard.writeText(code).then(() => {
+            copyBtn.textContent = `已复制 ${code}`;
+            setTimeout(() => { copyBtn.textContent = `优惠码：${code}`; }, 1500);
+          });
+        }
+      }
+      const cmpBtn = target.closest('[data-compare-id]');
+      if (cmpBtn) {
+        const id = cmpBtn.getAttribute('data-compare-id');
+        if (!id) return;
+        try {
+          const list = JSON.parse(localStorage.getItem('fqzj_compare') || '[]');
+          const idx = list.indexOf(id);
+          if (idx >= 0) { list.splice(idx, 1); cmpBtn.textContent = '+ 加入比较'; }
+          else { if (list.length >= 4) list.shift(); list.push(id); cmpBtn.textContent = '已加入比较'; }
+          localStorage.setItem('fqzj_compare', JSON.stringify(list));
+          window.dispatchEvent(new Event('fqzj-storage-updated'));
+        } catch {}
+      }
+    });
+  })();
+</script>
+
+<style>
+  .page-wrap { padding-block: 28px 56px; }
+  .page-head { margin-bottom: 24px; }
+  .page-eyebrow { display: inline-block; font-size: 0.84rem; font-weight: 700; color: var(--color-primary); margin-bottom: 4px; }
+  .page-head h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+  .page-lead { margin: 0; color: var(--color-ink-muted); max-width: 72ch; }
+  .rank-controls {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+  .rc-cycles { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rc-tab {
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-cloud-white);
+    color: var(--color-ink);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .rc-tab.is-active { background: var(--color-primary-text); border-color: var(--color-primary-text); color: #fff; }
+  .rc-reset-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--color-border-strong); background: #fff; color: var(--color-primary-text); font-weight: 600; cursor: pointer; }
+  .rc-filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 0.9rem; }
+  .rc-filter-item { display: inline-flex; align-items: center; gap: 6px; }
+  .rc-filter-item select {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border-strong);
+    background: #fff;
+  }
+  .rc-check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .rank-board-list { display: grid; gap: 14px; }
+  .rk-card {
+    display: grid;
+    grid-template-columns: 108px 1fr 228px;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .rk-card[hidden] { display: none; }
+  .rk-tier-top1 { background: linear-gradient(135deg, #EBF6FF 0%, #FFFFFF 55%, #FFF7EC 100%); border-color: #8FC4F2; }
+  .rk-stub {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    padding: 14px 10px; border-right: 1.5px dashed var(--color-border-strong); background: rgba(220, 243, 255, 0.25);
+  }
+  .rk-no { font-family: var(--font-mono); font-weight: 800; color: var(--color-primary); font-size: 0.92rem; }
+  .rk-stamp { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .rk-stamp-1 { background: #B84D0C; color: #fff; }
+  .rk-stamp-2 { background: var(--color-teal-dark); color: #fff; }
+  .rk-stamp-3 { background: #C26A1B; color: #fff; }
+  .rk-body { padding: 16px 20px; }
+  .rk-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .rk-head h2 { margin: 0; font-size: 1.15rem; }
+  .rk-head h2 a { color: var(--color-ink); }
+  .rk-pos { font-size: 0.8rem; padding: 2px 9px; border-radius: 999px; background: var(--color-cream); border: 1px solid #F0DDC5; color: var(--color-ink-muted); }
+  .rk-tag { margin: 0 0 12px; font-size: 0.9rem; color: var(--color-ink-secondary); }
+  .rk-specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .rk-specs[hidden] { display: none; }
+  .rk-specs div { display: flex; flex-direction: column; gap: 2px; }
+  .rk-specs span { font-size: 0.76rem; color: var(--color-ink-secondary); }
+  .rk-specs strong { font-size: 0.93rem; }
+  .rk-gate {
+    padding: 14px 16px; border-left: 1.5px dashed var(--color-border-strong);
+    display: flex; flex-direction: column; justify-content: center; gap: 8px; background: rgba(248, 252, 255, 0.65);
+  }
+  .rk-copy { width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px dashed var(--color-primary); background: var(--color-primary-soft); color: var(--color-primary); font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+  .rk-nocoupon { display: block; text-align: center; font-size: 0.8rem; color: var(--color-ink-secondary); }
+  .rk-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .rk-btn { min-height: 36px; padding: 6px 10px; font-size: 0.82rem; flex: 1; }
+  .rk-cmp { min-height: 34px; border-radius: 8px; border: 1px solid var(--color-border-strong); background: #fff; color: var(--color-ink-muted); font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+  .rank-empty { text-align: center; padding: 36px; color: var(--color-ink-muted); background: var(--color-surface); border-radius: var(--radius-md); border: 1px solid var(--color-border); }
+  @media (max-width: 920px) {
+    .rk-card { grid-template-columns: 1fr; }
+    .rk-stub { flex-direction: row; justify-content: flex-start; border-right: none; border-bottom: 1.5px dashed var(--color-border-strong); padding: 10px 16px; }
+    .rk-specs { grid-template-columns: repeat(2, 1fr); }
+    .rk-gate { border-left: none; border-top: 1.5px dashed var(--color-border-strong); }
+  }
+</style>

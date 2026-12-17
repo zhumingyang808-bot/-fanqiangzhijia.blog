@@ -1,0 +1,128 @@
+---
+const chapters = [
+  { id: 'sec-hero', label: '云端首屏' },
+  { id: 'sec-ranking', label: '前六排行' },
+  { id: 'sec-kuaili', label: '快狸专题' },
+  { id: 'sec-cycles', label: '周期比较' },
+  { id: 'sec-budget', label: '预算选型' },
+  { id: 'sec-brands', label: '30家品牌' },
+  { id: 'sec-reviews', label: '评测对比' },
+  { id: 'sec-guides', label: '核心指南' },
+  { id: 'sec-clients', label: '客户端' },
+  { id: 'sec-library', label: '云端百科' },
+  { id: 'sec-tools', label: '工具与FAQ' },
+];
+---
+
+<aside class="flight-chapter-nav" aria-label="首页航线章节导航">
+  <div class="fcn-track">
+    <div class="fcn-plane" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+        <path d="M2 12L22 3L14 21L10.5 14L2 12Z" fill="#1678D2"/>
+      </svg>
+    </div>
+    {chapters.map((c, idx) => (
+      <a href={`#${c.id}`} class="fcn-stop" data-target={c.id} aria-label={c.label}>
+        <span class="fcn-label">{c.label}</span>
+        <span class="fcn-dot">{idx === 0 ? '' : ''}</span>
+      </a>
+    ))}
+  </div>
+</aside>
+
+<script is:inline>
+  (() => {
+    const stops = Array.from(document.querySelectorAll('.fcn-stop'));
+    if (!stops.length || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            stops.forEach((s) => s.classList.toggle('is-active', s.getAttribute('data-target') === id));
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+    stops.forEach((s) => {
+      const target = document.getElementById(s.getAttribute('data-target') || '');
+      if (target) observer.observe(target);
+    });
+  })();
+</script>
+
+<style>
+  .flight-chapter-nav {
+    position: fixed;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 60;
+    pointer-events: auto;
+  }
+  .fcn-track {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 8px 4px;
+  }
+  .fcn-track::before {
+    content: '';
+    position: absolute;
+    right: 8px;
+    top: 14px;
+    bottom: 14px;
+    width: 1.5px;
+    border-right: 1.5px dashed rgba(22, 120, 210, 0.35);
+    pointer-events: none;
+  }
+  .fcn-plane {
+    margin-right: -1px;
+    margin-bottom: -4px;
+  }
+  .fcn-stop {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 0;
+  }
+  .fcn-label {
+    opacity: 0;
+    transform: translateX(6px);
+    transition: opacity 0.16s ease, transform 0.16s ease;
+    background: rgba(24, 54, 76, 0.92);
+    color: #fff;
+    font-size: 0.74rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .fcn-stop:hover .fcn-label,
+  .fcn-stop:focus-visible .fcn-label {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .fcn-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 2px solid var(--color-primary);
+    transition: transform 0.16s ease, background-color 0.16s ease;
+  }
+  .fcn-stop.is-active .fcn-dot {
+    background: var(--color-sun);
+    border-color: var(--color-sunset);
+    transform: scale(1.25);
+  }
+  @media (max-width: 1280px) {
+    .flight-chapter-nav {
+      display: none;
+    }
+  }
+</style>

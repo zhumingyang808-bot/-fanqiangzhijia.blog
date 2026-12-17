@@ -1,0 +1,118 @@
+---
+const matchups = [
+  {
+    slug: 'kuaili-vs-jilianyun-monthly',
+    title: '快狸与极连云月付套餐怎么选',
+    left: { id: 'kuaili', name: '快狸 · 小狸', spec: '¥22/月 · 150GB（折后约¥17.60）' },
+    right: { id: 'jilianyun', name: '极连云 · 入门', spec: '¥18/月 · 100GB（0.180元/GB）' },
+    diff: '差价 4 元（折后接近），流量差 50GB',
+  },
+  {
+    slug: 'kuaili-vs-muguang-annual-cost',
+    title: '快狸与暮光加速的年度使用成本比较',
+    left: { id: 'kuaili', name: '快狸 · 森狸年付', spec: '¥120/年 · 66GB/30天（折后约¥96）' },
+    right: { id: 'muguang', name: '暮光 · 轻量年付', spec: '¥109/年 · 70GB/月（0.130元/GB）' },
+    diff: '原价差 11 元/年，均标注 1 倍专线',
+  },
+  {
+    slug: 'jilianyun-vs-guangsuyun-onetime',
+    title: '极连云与光速云一次性流量包比较',
+    left: { id: 'jilianyun', name: '极连云 · 不限时', spec: '¥399 · 600GB（0.665元/GB）' },
+    right: { id: 'guangsuyun', name: '光速云 · 147包', spec: '¥147 · 247GB（0.595元/GB）' },
+    diff: '门槛差 252 元，适合不同备用周期',
+  },
+];
+
+const reviews = [
+  { slug: 'kuaili-review', title: '快狸机场套餐与费用深度评测', tag: '全周期评测' },
+  { slug: 'jilianyun-review', title: '极连云月付与一次性流量方案分析', tag: '大容量储备' },
+  { slug: 'guangnianti-review', title: '光年梯低预算年付与月付套餐评测', tag: '轻量年付' },
+  { slug: 'dalaoyun-review', title: '大佬云入门方案与独享线路资料分析', tag: '专线独享' },
+  { slug: 'guangsuyun-review', title: '光速云价格、流量与不同周期研究', tag: '高配比入门' },
+  { slug: 'muguang-review', title: '暮光加速IPLC线路与三档套餐评测', tag: 'IPLC 1倍' },
+];
+---
+
+<section id="sec-reviews" class="rev-section container" aria-labelledby="heading-reviews">
+  <div class="section-head">
+    <div>
+      <span class="section-eyebrow">双边登机牌对照 · 深度评测</span>
+      <h2 id="heading-reviews" class="section-title">品牌横向比较与精选评测</h2>
+      <p class="section-subtitle">
+        左右直观呈现真实价格与流量差值，支持一键加入比较器或跳转对应品牌深度评测。
+      </p>
+    </div>
+    <div class="rev-head-links">
+      <a href="/reviews/" class="btn btn-outline">全部评测</a>
+      <a href="/comparisons/" class="btn btn-primary">横向对比文</a>
+    </div>
+  </div>
+
+  <div class="rev-layout">
+    <div class="matchup-col">
+      {matchups.map((m) => (
+        <article class="matchup-card">
+          <div class="mc-head">
+            <h3><a href={`/articles/${m.slug}/`}>{m.title}</a></h3>
+            <span class="mc-diff">{m.diff}</span>
+          </div>
+          <div class="mc-versus">
+            <div class="mc-side">
+              <strong>{m.left.name}</strong>
+              <span class="tabular-nums">{m.left.spec}</span>
+              <button type="button" class="mc-add" data-compare-id={m.left.id}>+ 比较</button>
+            </div>
+            <div class="mc-vs-badge" aria-hidden="true">VS</div>
+            <div class="mc-side">
+              <strong>{m.right.name}</strong>
+              <span class="tabular-nums">{m.right.spec}</span>
+              <button type="button" class="mc-add" data-compare-id={m.right.id}>+ 比较</button>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <aside class="rev-side-box">
+      <h3>前六重点品牌深度评测</h3>
+      <div class="rev-list">
+        {reviews.map((r, i) => (
+          <a href={`/articles/${r.slug}/`} class="rev-item">
+            <span class="rev-num tabular-nums">0{i + 1}</span>
+            <span class="rev-text">{r.title}</span>
+            <span class="rev-pill">{r.tag}</span>
+          </a>
+        ))}
+      </div>
+      <a href="/compare/" class="btn btn-sunset" style="margin-top:14px;width:100%;">打开 2–4 家自由比较器</a>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .rev-section { padding-block: 32px; }
+  .rev-head-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .rev-layout { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-items: start; }
+  .matchup-col { display: grid; gap: 12px; }
+  .matchup-card { background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-md); padding: 16px; }
+  .mc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .mc-head h3 { margin: 0; font-size: 1.04rem; }
+  .mc-head h3 a { color: var(--color-ink); }
+  .mc-diff { font-size: 0.78rem; padding: 2px 9px; border-radius: 999px; background: var(--color-cream); color: #9E430B; font-weight: 700; }
+  .mc-versus { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
+  .mc-side { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--color-cloud-white); border: 1px solid var(--color-border); display: flex; flex-direction: column; gap: 4px; }
+  .mc-side strong { font-size: 0.92rem; }
+  .mc-side span { font-size: 0.8rem; color: var(--color-ink-muted); }
+  .mc-add { align-self: flex-start; margin-top: 4px; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--color-border-strong); background: #FFFFFF; font-size: 0.76rem; font-weight: 700; color: var(--color-primary-text); cursor: pointer; }
+  .mc-vs-badge { width: 32px; height: 32px; border-radius: 50%; background: var(--color-sky-light); color: var(--color-primary-text); font-weight: 800; font-size: 0.76rem; display: flex; align-items: center; justify-content: center; }
+  .rev-side-box { background: var(--color-cream); border: 1px solid #EBDAC3; border-radius: var(--radius-lg); padding: 20px; }
+  .rev-side-box h3 { margin: 0 0 12px; font-size: 1.08rem; }
+  .rev-list { display: grid; gap: 8px; }
+  .rev-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm); background: #FFFFFF; border: 1px solid var(--color-border); color: var(--color-ink); }
+  .rev-item:hover { border-color: var(--color-primary-text); }
+  .rev-num { font-family: var(--font-mono); font-weight: 800; color: var(--color-primary-text); }
+  .rev-text { flex: 1; font-weight: 600; font-size: 0.9rem; }
+  .rev-pill { font-size: 0.74rem; padding: 2px 8px; border-radius: 999px; background: var(--color-sky-light); color: var(--color-primary-text); white-space: nowrap; font-weight: 700; }
+  @media (max-width: 920px) { .rev-layout { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .mc-versus { grid-template-columns: 1fr; } .mc-vs-badge { display: none; } }
+</style>

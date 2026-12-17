@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import { BRANDS } from '../../data/brands';
+import { TOOLS } from '../../data/tools';
+
+const articles = await getCollection('articles');
+const terms = await getCollection('dictionary');
+
+const corePages = [
+  { label: '首页', href: '/' },
+  { label: '机场推荐总指南', href: '/recommend/' },
+  { label: '机场排行榜', href: '/ranking/' },
+  { label: '品牌数据库', href: '/brands/' },
+  { label: '品牌深度评测', href: '/reviews/' },
+  { label: '横向比较与预算研究', href: '/comparisons/' },
+  { label: '套餐价格库', href: '/prices/' },
+  { label: '按预算筛选', href: '/budget/' },
+  { label: '优惠码汇总', href: '/coupons/' },
+  { label: '便宜机场', href: '/cheap-airports/' },
+  { label: '稳定机场指南', href: '/stable-airports/' },
+  { label: '高性价比排行', href: '/value-airports/' },
+  { label: '年付专场', href: '/annual-plans/' },
+  { label: '一次性不限时', href: '/one-time-plans/' },
+  { label: '价格变动记录', href: '/price-history/' },
+  { label: '客户端指南', href: '/clients/' },
+  { label: '网络技术百科', href: '/knowledge/' },
+  { label: '网络词典', href: '/dictionary/' },
+  { label: '故障排查库', href: '/troubleshooting/' },
+  { label: 'AI与影音场景', href: '/ai-streaming/' },
+  { label: '安全与风险', href: '/risk/' },
+  { label: '实用工具箱', href: '/tools/' },
+  { label: '全部原创文章', href: '/articles/' },
+  { label: '核心选购指南', href: '/guides/' },
+  { label: '常见问题', href: '/faq/' },
+  { label: '更新记录', href: '/updates/' },
+  { label: '关于翻墙之家', href: '/about/' },
+  { label: '推荐与评测方法', href: '/methodology/' },
+  { label: '内容编辑规范', href: '/editorial-policy/' },
+  { label: '信息纠错', href: '/corrections/' },
+  { label: '隐私政策', href: '/privacy/' },
+  { label: '使用条款', href: '/terms/' },
+  { label: '免责声明', href: '/disclaimer/' },
+];
+---
+
+<BaseLayout title="HTML 网站地图｜翻墙之家" description="翻墙之家全站核心栏目、30 家品牌档案、8 款工具、24 个网络词典与 60 篇原创文章导航索引。">
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '网站地图', url: '/sitemap/' }]} />
+    <header class="page-head">
+      <h1>全站内容地图</h1>
+      <p class="page-lead">汇总全部可访问栏目、品牌档案、计算工具、词典词条与原创文章。</p>
+    </header>
+
+    <section class="sm-sec">
+      <h2>核心栏目与政策页面（{corePages.length}）</h2>
+      <ul class="sm-list">
+        {corePages.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+      </ul>
+    </section>
+
+    <section class="sm-sec">
+      <h2>实用工具（{TOOLS.length}）</h2>
+      <ul class="sm-list">
+        {TOOLS.map((t) => <li><a href={`/tools/${t.slug}/`}>{t.title}</a></li>)}
+      </ul>
+    </section>
+
+    <section class="sm-sec">
+      <h2>品牌档案（{BRANDS.length}）</h2>
+      <ul class="sm-list">
+        {BRANDS.map((b) => <li><a href={`/brands/${b.id}/`}>#{b.rank} {b.name}</a></li>)}
+      </ul>
+    </section>
+
+    <section class="sm-sec">
+      <h2>网络词典（{terms.length}）</h2>
+      <ul class="sm-list">
+        {terms.map((t) => <li><a href={`/dictionary/${t.slug}/`}>{t.data.term}</a></li>)}
+      </ul>
+    </section>
+
+    <section class="sm-sec">
+      <h2>原创文章（{articles.length}）</h2>
+      <ul class="sm-list sm-list-wide">
+        {articles.map((a) => <li><a href={`/articles/${a.slug}/`}>{a.data.title}</a></li>)}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-block: 28px 56px; }
+  .sm-sec { margin-bottom: 28px; }
+  .sm-sec h2 { font-size: 1.15rem; margin-bottom: 10px; border-bottom: 1px solid var(--color-border); padding-bottom: 6px; }
+  .sm-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 14px; font-size: 0.9rem; }
+  .sm-list-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 820px) { .sm-list, .sm-list-wide { grid-template-columns: 1fr; } }
+</style>

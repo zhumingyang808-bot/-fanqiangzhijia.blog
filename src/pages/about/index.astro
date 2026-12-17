@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+---
+
+<BaseLayout title="关于翻墙之家｜翻墙之家" description="了解翻墙之家的定位、内容结构、数据整理原则与商业关系说明。">
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '关于本站', url: '/about/' }]} />
+    <article class="article-prose">
+      <h1>关于翻墙之家</h1>
+      <p>翻墙之家（fanqiangzhijia.blog）是面向中文用户的网络工具指南、机场推荐、品牌评测、套餐价格比较与客户端使用知识网站。</p>
+      <h2>我们的工作重心</h2>
+      <ul>
+        <li><strong>核实价格与流量口径</strong>：明确区分月付、年付与一次性不限时套餐，避免跨周期混淆与隐性倍率误导。</li>
+        <li><strong>普及客户端与网络基础</strong>：帮助读者理解系统代理与 TUN 模式、Mihomo 与 sing-box 内核、IEPL/IPLC 与普通中转的差异。</li>
+        <li><strong>保持事实边界透明</strong>：对未公布流量、协议或需要结算页确认的条款如实标注，不使用虚构测速数字或在线率包装推荐顺序。</li>
+      </ul>
+      <h2>商业关系说明</h2>
+      <p>本站部分品牌入口包含推广参数（已按规范配置 <code>rel="sponsored noopener noreferrer"</code>），当读者通过对应入口注册或订阅时，本站可能获得推广返佣，但不会以此改变套餐原价、流量额度或限制条件的客观呈现。</p>
+    </article>
+  </div>
+</BaseLayout>
+<style>.page-wrap{padding-block:28px 56px}</style>

@@ -1,0 +1,79 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/seo/Breadcrumb.astro';
+import { SITE } from '../../../data/site';
+
+export async function getStaticPaths() {
+  const terms = await getCollection('dictionary');
+  return terms.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const definedTermSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTerm',
+  name: entry.data.term,
+  description: entry.data.summary,
+  url: `${SITE.domain}/dictionary/${entry.slug}/`,
+  inDefinedTermSet: `${SITE.domain}/dictionary/`,
+};
+---
+
+<BaseLayout
+  title={`${entry.data.term}是什么｜${entry.data.fullName}｜网络词典｜翻墙之家`}
+  description={entry.data.summary}
+  jsonLd={definedTermSchema}
+>
+  <div class="container dict-wrap">
+    <Breadcrumb
+      items={[
+        { name: '首页', url: '/' },
+        { name: '网络词典', url: '/dictionary/' },
+        { name: entry.data.term, url: `/dictionary/${entry.slug}/` },
+      ]}
+    />
+
+    <article class="dict-article">
+      <header class="dict-head">
+        <span class="dict-cat">{entry.data.category}</span>
+        <h1>{entry.data.term}</h1>
+        <p class="dict-full">{entry.data.fullName}</p>
+        <p class="dict-sum">{entry.data.summary}</p>
+      </header>
+
+      <div class="article-prose">
+        <Content />
+      </div>
+
+      {entry.data.relatedTerms.length > 0 && (
+        <aside class="dict-rel">
+          <h2>相关词条</h2>
+          <div class="dict-chips">
+            {entry.data.relatedTerms.map((t) => (
+              <a href={`/dictionary/${t}/`} class="dict-chip">{t}</a>
+            ))}
+          </div>
+        </aside>
+      )}
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .dict-wrap { padding-block: 26px 56px; max-width: 860px; }
+  .dict-head { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--color-border); }
+  .dict-cat { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--color-sky-light); color: var(--color-primary); font-size: 0.8rem; font-weight: 700; margin-bottom: 8px; }
+  .dict-head h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+  .dict-full { margin: 0 0 12px; font-family: var(--font-mono); font-size: 0.9rem; color: var(--color-ink-secondary); }
+  .dict-sum { margin: 0; padding: 14px 16px; border-radius: var(--radius-md); background: var(--color-cream); border-left: 4px solid var(--color-sun); color: var(--color-ink); }
+  .dict-rel { margin-top: 32px; padding: 18px; border-radius: var(--radius-md); background: var(--color-surface); border: 1px solid var(--color-border); }
+  .dict-rel h2 { margin: 0 0 10px; font-size: 1.05rem; }
+  .dict-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dict-chip { padding: 5px 12px; border-radius: 999px; background: var(--color-sky-light); color: var(--color-primary); font-weight: 600; font-size: 0.86rem; }
+</style>

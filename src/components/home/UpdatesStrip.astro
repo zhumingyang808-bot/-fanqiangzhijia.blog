@@ -1,0 +1,80 @@
+---
+const updates = [
+  { date: '2026-12-17', note: '完成 30 家独立品牌建档与重复条目清理，统一核对全部优惠码与推广参数。' },
+  { date: '2026-12-17', note: '更新快狸全系套餐数据（小狸 22元/150G、森狸 120元/年、狸王 99元/100G），移除已下架 15 元月狸。' },
+  { date: '2026-12-17', note: '核对暮光加速 IPLC 三档套餐（20元/120G、40元/240G、109元/年 70G/月）与 1 倍倍率基线。' },
+];
+---
+
+<section class="updates-strip container" aria-label="近期资料更新记录">
+  <div class="us-box">
+    <div class="us-head">
+      <span class="us-badge">航行日志</span>
+      <h2>近期资料与价格更新记录</h2>
+      <a href="/updates/" class="us-link">全部记录 →</a>
+    </div>
+    <ul class="us-list">
+      {updates.map((u) => (
+        <li>
+          <time datetime={u.date} class="tabular-nums">{u.date}</time>
+          <span>{u.note}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .updates-strip {
+    padding-block: 16px 8px;
+  }
+  .us-box {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 18px 22px;
+  }
+  .us-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .us-badge {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--color-sky-light);
+    color: var(--color-primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .us-head h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    flex: 1;
+  }
+  .us-link {
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .us-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .us-list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--color-ink-muted);
+  }
+  .us-list time {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+---
+
+<BaseLayout title="推荐与评测方法｜翻墙之家" description="说明翻墙之家如何计算每 GB 成本、划分推荐顺序及界定可核查事实。">
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '推荐与评测方法', url: '/methodology/' }]} />
+    <article class="article-prose">
+      <h1>推荐与评测方法</h1>
+      <h2>一、推荐排序口径</h2>
+      <p>排行榜前六名按编辑推荐顺序展示，重点考察套餐梯度完整度、计费规则清晰度与适用场景覆盖度；其余品牌按建档顺序收录。排序不代表全地区、全运营商的绝对速度排名。</p>
+      <h2>二、每 GB 成本核算公式</h2>
+      <ul>
+        <li><strong>月付单位成本</strong> = 月付价格 ÷ 当期月度流量（GB）。</li>
+        <li><strong>年付单位成本</strong> = 年付总价 ÷ 全年 12 个周期总流量（GB）。</li>
+        <li><strong>一次性单位成本</strong> = 购买金额 ÷ 总流量（GB）。</li>
+        <li><strong>实际使用成本</strong> = 实际支付金额 ÷ 实际消耗流量（GB）。</li>
+      </ul>
+      <p>对于暂未公布明确流量的套餐，统一标注“暂未公布”并显示长横线，不参与单价排序。</p>
+    </article>
+  </div>
+</BaseLayout>
+<style>.page-wrap{padding-block:28px 56px}</style>

@@ -1,0 +1,243 @@
+---
+import { getBrandById } from '../../data/brands';
+import { getSkySrcSet } from '../../data/skyAssets';
+
+const kuaili = getBrandById('kuaili')!;
+---
+
+<section id="sec-kuaili" class="kuaili-spot container" aria-labelledby="heading-kuaili">
+  <div class="ks-frame">
+    <div class="ks-body">
+      <span class="ks-badge">重点品牌专题 · 狐狸旅行家档案</span>
+      <h2 id="heading-kuaili" class="ks-title">快狸机场套餐与费用解析</h2>
+      <p class="ks-lead">
+        从日常月付到低频备用，比较快狸不同套餐的流量额度、付款周期与实际使用成本。支持优惠码 <code class="ks-code">kl888</code> 核对符合条件套餐的 8 折参考价。
+      </p>
+
+      <!-- 移动端独立展示狐狸旅行家原画，不被隐藏在正文后 -->
+      <div class="ks-mobile-fox">
+        <picture>
+          <source type="image/avif" srcset={getSkySrcSet('sky-fox', 'avif')} sizes="100vw" />
+          <source type="image/webp" srcset={getSkySrcSet('sky-fox', 'webp')} sizes="100vw" />
+          <img
+            src="/images/sky/sky-fox-768.webp"
+            alt="戴着蓝色飞行围巾和护目镜的橙色狐狸旅行家"
+            width="768"
+            height="432"
+            loading="eager"
+            decoding="sync"
+          />
+        </picture>
+      </div>
+
+      <div class="ks-tiers">
+        <div class="ks-tier-card">
+          <span class="ks-tier-tag">日常均衡 · 月付</span>
+          <h3>小狸基础版</h3>
+          <div class="ks-price tabular-nums">¥22<small>/月</small></div>
+          <p class="ks-quota tabular-nums">150 GB · 约 0.147 元/GB</p>
+          <p class="ks-note">kl888 8折参考 ¥17.60/月（约 0.117 元/GB）</p>
+        </div>
+
+        <div class="ks-tier-card">
+          <span class="ks-tier-tag">年度省心 · 年付</span>
+          <h3>森狸年付</h3>
+          <div class="ks-price tabular-nums">¥120<small>/年</small></div>
+          <p class="ks-quota tabular-nums">66 GB/30天 · 约 0.152 元/GB</p>
+          <p class="ks-note">kl888 8折参考 ¥96/年（全年 792 GB）</p>
+        </div>
+
+        <div class="ks-tier-card">
+          <span class="ks-tier-tag">灵活备用 · 一次性</span>
+          <h3>狸王 100G</h3>
+          <div class="ks-price tabular-nums">¥99<small>/一次性</small></div>
+          <p class="ks-quota tabular-nums">100 GB 总流量 · 约 0.990 元/GB</p>
+          <p class="ks-note">IPLC 专线 · kl888 是否适用以结算页为准</p>
+        </div>
+      </div>
+
+      <div class="ks-actions">
+        <button type="button" class="btn btn-primary" data-copy-code="kl888">复制优惠码</button>
+        <a href="/brands/kuaili/" class="btn btn-outline">全部套餐</a>
+        <a href="/articles/kuaili-review/" class="btn btn-outline">深度评测</a>
+        <a href={kuaili.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer" class="btn btn-sunset">前往官网</a>
+        <button type="button" class="btn btn-outline" data-compare-id="kuaili">加入比较</button>
+      </div>
+    </div>
+
+    <!-- 桌面端右侧 45% 完整展示狐狸旅行家（无任何白色蒙层遮挡狐狸主体） -->
+    <div class="ks-fox-stage">
+      <picture>
+        <source type="image/avif" srcset={getSkySrcSet('sky-fox', 'avif')} sizes="600px" />
+        <source type="image/webp" srcset={getSkySrcSet('sky-fox', 'webp')} sizes="600px" />
+        <img
+          src="/images/sky/sky-fox-1344.webp"
+          alt="戴着蓝色飞行围巾和护目镜的橙色狐狸旅行家站在云端露台"
+          width="1344"
+          height="756"
+          loading="eager"
+          decoding="sync"
+        />
+      </picture>
+      <div class="ks-fox-feather" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .kuaili-spot {
+    padding-block: 28px;
+  }
+  .ks-frame {
+    display: grid;
+    grid-template-columns: 1.22fr 1fr;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1.5px solid var(--color-border-strong);
+    box-shadow: var(--shadow-sky);
+    background: linear-gradient(135deg, #F8FCFF 0%, #DCF3FF 100%);
+  }
+  .ks-body {
+    padding: 32px 24px 32px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .ks-badge {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--color-sunset-soft);
+    color: #A84409;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .ks-title {
+    margin: 0 0 8px;
+    font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+    color: var(--color-ink);
+  }
+  .ks-lead {
+    margin: 0 0 18px;
+    color: var(--color-ink-muted);
+    font-size: 0.95rem;
+    line-height: 1.68;
+  }
+  .ks-code {
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--color-sky-light);
+    color: var(--color-primary-text);
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+  .ks-mobile-fox {
+    display: none;
+  }
+  .ks-tiers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .ks-tier-card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 13px;
+  }
+  .ks-tier-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--color-primary-text);
+    margin-bottom: 4px;
+  }
+  .ks-tier-card h3 {
+    margin: 0 0 6px;
+    font-size: 0.98rem;
+    color: var(--color-ink);
+  }
+  .ks-price {
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: #B84D0C;
+    margin-bottom: 4px;
+  }
+  .ks-price small {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+  }
+  .ks-quota {
+    margin: 0 0 4px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .ks-note {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--color-ink-muted);
+    line-height: 1.45;
+  }
+  .ks-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .ks-actions .btn {
+    padding: 8px 14px;
+    font-size: 0.87rem;
+  }
+  .ks-fox-stage {
+    position: relative;
+    min-height: 410px;
+    overflow: hidden;
+  }
+  .ks-fox-stage picture,
+  .ks-fox-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 82% center;
+  }
+  .ks-fox-feather {
+    position: absolute;
+    inset: 0;
+    width: 72px;
+    background: linear-gradient(90deg, #EAF6FF 0%, rgba(234, 246, 255, 0) 100%);
+    pointer-events: none;
+  }
+
+  @media (max-width: 960px) {
+    .ks-frame {
+      grid-template-columns: 1fr;
+    }
+    .ks-fox-stage {
+      display: none;
+    }
+    .ks-mobile-fox {
+      display: block;
+      height: 210px;
+      margin: 0 0 16px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .ks-mobile-fox picture,
+    .ks-mobile-fox img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 80% 35%;
+    }
+    .ks-body {
+      padding: 22px 18px;
+    }
+    .ks-tiers {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

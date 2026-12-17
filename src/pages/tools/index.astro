@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import { TOOLS } from '../../data/tools';
+import { getSkySrcSet } from '../../data/skyAssets';
+---
+
+<BaseLayout
+  title="云端实用工具箱（8款套餐与流量计算器）｜翻墙之家"
+  description="从套餐费用到流量需求，用简单的计算看清实际使用成本。提供每 GB 成本、实际成本、月付年付对比、倍率换算等 8 款工具。"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '实用工具箱', url: '/tools/' }]} />
+
+    <section class="tools-banner">
+      <div class="tb-bg" aria-hidden="true">
+        <picture>
+          <source type="image/avif" srcset={getSkySrcSet('sky-tools', 'avif')} sizes="1240px" />
+          <source type="image/webp" srcset={getSkySrcSet('sky-tools', 'webp')} sizes="1240px" />
+          <img src="/images/sky/sky-tools-1024.webp" alt="" width="1024" height="576" />
+        </picture>
+        <div class="tb-wash"></div>
+      </div>
+
+      <div class="tb-body">
+        <span class="tb-badge">航空工具观测台 · 8 款实用计算仪表</span>
+        <h1>云端实用工具箱</h1>
+        <p>从套餐费用到流量需求，用简单的计算看清实际使用成本。</p>
+
+        <div class="tb-mobile-art">
+          <picture>
+            <source type="image/avif" srcset={getSkySrcSet('sky-tools', 'avif')} sizes="100vw" />
+            <source type="image/webp" srcset={getSkySrcSet('sky-tools', 'webp')} sizes="100vw" />
+            <img
+              src="/images/sky/sky-tools-768.webp"
+              alt="浮空岛航空工具观测台上的黄铜望远镜、指南针、蓝色工具箱与热气球"
+              width="768"
+              height="432"
+            />
+          </picture>
+        </div>
+
+        <div class="tb-actions">
+          <a href="/tools/per-gb-cost/" class="btn btn-primary">套餐费用计算</a>
+          <a href="/tools/monthly-traffic-estimator/" class="btn btn-sunset">流量需求估算</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="tools-grid">
+      {TOOLS.map((t) => (
+        <a href={`/tools/${t.slug}/`} class="tool-card">
+          <div class="tc-top">
+            <span class="tc-badge">{t.badge}</span>
+            <span class="tc-unit">{t.unitHint}</span>
+          </div>
+          <h2>{t.title}</h2>
+          <p>{t.description}</p>
+          <span class="tc-go">打开工具 →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding-block: 24px 56px; }
+  .tools-banner { position: relative; border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 24px; min-height: 320px; display: flex; align-items: center; background: #D9F1FF; }
+  .tb-bg { position: absolute; inset: 0; }
+  .tb-bg picture, .tb-bg img { width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+  .tb-wash { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(242, 250, 255, 0.92) 0%, rgba(242, 250, 255, 0.72) 34%, rgba(242, 250, 255, 0) 48%); }
+  .tb-body { position: relative; z-index: 1; padding: 32px; max-width: 520px; }
+  .tb-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--color-primary-text); color: #fff; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px; }
+  .tb-body h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 2.5vw, 2rem); }
+  .tb-body p { margin: 0 0 18px; color: var(--color-ink-muted); }
+  .tb-mobile-art { display: none; }
+  .tb-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .tool-card { display: flex; flex-direction: column; padding: 20px; border-radius: var(--radius-md); background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-ink); }
+  .tool-card:hover { border-color: var(--color-primary-text); box-shadow: var(--shadow-sky); }
+  .tc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .tc-badge { font-size: 0.78rem; font-weight: 700; color: var(--color-primary-text); }
+  .tc-unit { font-size: 0.76rem; padding: 2px 8px; border-radius: 999px; background: var(--color-cream); color: #9E430B; font-weight: 700; }
+  .tool-card h2 { margin: 0 0 8px; font-size: 1.15rem; }
+  .tool-card p { margin: 0 0 14px; flex: 1; font-size: 0.9rem; color: var(--color-ink-muted); }
+  .tc-go { font-weight: 700; font-size: 0.88rem; color: var(--color-primary-text); }
+  @media (max-width: 900px) {
+    .tools-banner { min-height: auto; background: linear-gradient(180deg, #EBF7FF 0%, #FFFFFF 100%); }
+    .tb-bg { display: none; }
+    .tb-body { max-width: 100%; padding: 20px 18px; }
+    .tb-mobile-art { display: block; height: 205px; margin: 0 -18px 14px; overflow: hidden; }
+    .tb-mobile-art picture, .tb-mobile-art img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 55%; }
+  }
+  @media (max-width: 720px) { .tools-grid { grid-template-columns: 1fr; } }
+</style>

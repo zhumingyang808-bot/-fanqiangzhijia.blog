@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+import ArticleListSection from '../../components/articles/ArticleListSection.astro';
+
+const list = (await getCollection('articles')).filter((a) => a.data.group === 'G');
+---
+
+<BaseLayout title="故障排查手册｜订阅失败、超时与断网恢复｜翻墙之家" description="10 篇常见代理网络故障排查指南：订阅更新失败、连接超时、晚高峰降速、退出后无法上网等。">
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '故障排查', url: '/troubleshooting/' }]} />
+    <header class="page-head">
+      <h1>故障排查手册</h1>
+      <p class="page-lead">每篇按“症状 → 可能原因 → 排查顺序 → 操作与恢复措施”编写，快速定位本地或链路问题。</p>
+    </header>
+    <ArticleListSection articles={list} />
+  </div>
+</BaseLayout>
+<style>.page-wrap{padding-block:28px 56px}.page-head{margin-bottom:24px}</style>

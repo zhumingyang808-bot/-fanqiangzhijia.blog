@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/seo/Breadcrumb.astro';
+---
+
+<BaseLayout title="资料更新日志｜翻墙之家" description="记录翻墙之家品牌档案、套餐价格、客户端指南与实用工具的版本更新历史。">
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ name: '首页', url: '/' }, { name: '更新记录', url: '/updates/' }]} />
+    <article class="article-prose">
+      <h1>资料更新日志</h1>
+      <ul>
+        <li><strong>2026-12-17</strong>：完成「翻墙之家」全站上线前资料核对，收录 30 家独立品牌、42 档真实套餐、15 条优惠码记录、60 篇原创文章、24 个网络词典词条及 8 款计算工具。</li>
+        <li><strong>2026-12-17</strong>：完成 <a href="/price-history/">价格变动记录</a> 基线校对，严格区分月付、年付、一次性计费周期。</li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>
+<style>.page-wrap{padding-block:28px 56px}</style>
